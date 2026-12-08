@@ -1,0 +1,6 @@
+package-lock.json
+artifacts/
+dist/
+coverage/
+test-results/
+playwright-report/
