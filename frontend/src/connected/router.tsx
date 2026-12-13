@@ -1,3 +1,5 @@
+import { CoffeeHouse } from "../features/landing/CoffeeHouse";
+import { useLaptopHome } from "../features/landing/useLaptopHome";
 import { useEffect } from "react";
 import { QueryClientProvider, useMutation } from "@tanstack/react-query";
 import {
@@ -41,6 +43,59 @@ function Frame() {
   useEffect(() => {
     void restoreSession().catch(() => {});
   }, []);
+  const notice = (
+    <>
+      <Failure error={logout.error ?? recovery.error} />
+      {state === "unavailable" && (
+        <div className="live-banner" role="alert">
+          <p>
+            {t(
+              "الاتصال بالخادم غير متاح حالياً.",
+              "A connection to the server is unavailable.",
+            )}
+          </p>
+          <button
+            disabled={recovery.isPending}
+            onClick={() => recovery.mutate()}
+          >
+            {t("حاول مرة ثانية", "Retry")}
+          </button>
+        </div>
+      )}
+    </>
+  );
+  const laptop = useLaptopHome();
+  const suggestions = useRemote<{
+    active: { drink: string | null; cookie: string } | null;
+  }>("/customers/me/recommendations", laptop && user?.role === "customer");
+  const progress = useRemote<{ value: number; target: number }>(
+    "/customers/me/certificate-progress",
+    laptop && user?.role === "customer",
+  );
+  if (laptop)
+    return (
+      <>
+        <RouteFocus />
+        <CoffeeHouse
+          connected
+          account={user ? destinations[user.role] : undefined}
+          customer={user?.role === "customer"}
+          suggestion={suggestions.data?.active}
+          notice={notice}
+          progress={progress.data}
+          logout={
+            user ? (
+              <button
+                disabled={logout.isPending}
+                onClick={() => logout.mutate()}
+              >
+                {t("خروج", "Sign out")}
+              </button>
+            ) : null
+          }
+        />
+      </>
+    );
   return (
     <div className="live-frame">
       <a className="live-skip" href="#main-content">
@@ -61,23 +116,7 @@ function Frame() {
       </header>
       <main id="main-content" className="live-main" tabIndex={-1}>
         <RouteFocus />
-        <Failure error={logout.error ?? recovery.error} />
-        {state === "unavailable" && (
-          <div className="live-banner" role="alert">
-            <p>
-              {t(
-                "الاتصال بالخادم غير متاح حالياً.",
-                "A connection to the server is unavailable.",
-              )}
-            </p>
-            <button
-              disabled={recovery.isPending}
-              onClick={() => recovery.mutate()}
-            >
-              {t("حاول مرة ثانية", "Retry")}
-            </button>
-          </div>
-        )}
+        {notice}
         <Outlet />
       </main>
       <footer className="live-footer">

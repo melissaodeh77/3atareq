@@ -26,7 +26,7 @@ test("public journey, anchored navigation, and browser history", async ({
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     /كل مشوار.*إله حكاية/,
   );
-  await page.getByRole("link", { name: "اكتشف التجربة" }).click();
+  await page.getByRole("link", { name: /اكتشف التجربة|استكشف المنيو/ }).click();
   await expect(page).toHaveURL("/#experience");
   await expect(page.locator("#experience")).toBeFocused();
   await page.goBack();

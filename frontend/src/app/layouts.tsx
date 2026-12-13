@@ -1,3 +1,4 @@
+import { useLaptopHome } from "../features/landing/useLaptopHome";
 import { Outlet } from "react-router";
 import { BrandLink } from "../components/Brand";
 import {
@@ -17,6 +18,7 @@ export function SkipLink() {
 }
 
 export function PublicLayout() {
+  if (useLaptopHome()) return <Outlet />;
   return (
     <>
       <SkipLink />
