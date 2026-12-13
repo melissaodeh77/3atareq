@@ -17,15 +17,21 @@ export function ActionLink({
   variant = "primary",
   icon = "forward",
   className = "",
+  state,
 }: {
   to: string;
   children: ReactNode;
   variant?: "primary" | "secondary" | "outline";
   icon?: "forward" | "back" | "down" | "none";
   className?: string;
+  state?: { fromWelcome: boolean };
 }) {
   return (
-    <Link to={to} className={`button button--${variant} ${className}`}>
+    <Link
+      to={to}
+      state={state}
+      className={`button button--${variant} ${className}`}
+    >
       {icon === "back" && <DirectionalArrow back />}
       {children}
       {icon === "forward" && <DirectionalArrow />}

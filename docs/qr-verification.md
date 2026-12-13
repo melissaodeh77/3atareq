@@ -1,0 +1,9 @@
+# Purchase QR verification
+
+The static cup QR opens `/welcome?source=cup-qr`. The purchase QR is generated from the active demo profile at [Purchase QR](http://localhost:5173/app/purchase-qr). Its payload is an application-specific prefix and a cryptographically random 128-bit opaque value. A separate 10-character fallback uses 40 bits of browser entropy. The code contains no profile details. The scanner parses the expected format before looking up a token and never navigates to decoded URLs.
+
+Issuing a new code replaces the prior active code for that profile. Default validity is five minutes. Scanning resolves a code, while purchase confirmation consumes it. A matching durable staff receipt is independent replay evidence, so a failed token-status write cannot allow a second receipt for the same token. The receipt and external reference are deterministic for a token, and the purchase repository rejects duplicates. Browsers that support Web Locks coordinate same-origin staff confirmations. Other local writers and multi-device operation require a server transaction.
+
+A failed receipt write leaves the token usable until expiry. Staff saves require durable storage. The token repository refreshes from storage in other same-origin tabs. A separate device, profile or origin cannot resolve a code issued in another local database. Code history older than a day can be pruned after issuing another token. The underlying receipt remains the replay guard.
+
+Camera access starts after a staff action. Requested video prefers the rear camera and does not request audio. Frames are decoded locally, and tracks stop when scanning stops or the page unmounts. Image-file decoding and the fallback code are available when a camera is unavailable. [QR encoder](https://www.npmjs.com/package/qrcode) · [QR decoder](https://github.com/cozmo/jsQR)

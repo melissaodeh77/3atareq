@@ -1,0 +1,62 @@
+# Phase 5 delivery
+
+## Workspace and routes
+
+Start the Vite server from the repository root with `npm run dev`.
+
+| Route                                                                                 | Purpose                                                                                |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| [`/app`](http://localhost:5173/app)                                                   | Customer home with an eligible feedback reminder and recent cookie insight             |
+| [`/app/cookies`](http://localhost:5173/app/cookies)                                   | Tried cookies, rating summaries, pending and previous feedback, and favorite selection |
+| `/app/purchases/:purchaseId/feedback/:productId`                                      | Rate or edit a cookie experience through a purchase or the cookie page                 |
+| [`/dev/feedback-inspector`](http://localhost:5173/dev/feedback-inspector)             | Local validity, prompt clock, ranking and analytics                                    |
+| [`/dev/purchase-simulator`](http://localhost:5173/dev/purchase-simulator)             | Create an eligible purchase, change status or replace history                          |
+| [`/dev/recommendation-inspector`](http://localhost:5173/dev/recommendation-inspector) | Inspect candidates, offers, events and purchase attribution                            |
+
+## Implementation
+
+One completed, verified purchase yields one opportunity per distinct cookie snapshot. Pending, cancelled, rejected, refunded, drink-only, foreign and malformed purchases yield no opportunities. Quantity does not duplicate identity. Each optional reason combines a stable code and its own positive or improvement choice. A rating is an integer from 1 through 5 and the optional comment limit is 500 characters. Duplicate creation is rejected. Editing preserves feedback ID and original submission time. Confirmed deletion removes the rating and suppresses another automatic reminder for that same experience.
+
+The browser uses the versioned `atareeq.feedback-demo.v1` repository. A failed storage write reports session-only persistence. Feedback remains private and voluntary. Turning pairing personalization off preserves feedback access and stops feedback-driven recommendation generation and personalized interaction tracking. Refunded feedback stays visible and ineligible for scoring and metrics. Simulator history replacement reconciles orphans. Account reset clears the active demo customer's profile, feedback, prompts, favorite, purchases, and recommendations.
+
+An automatic prompt appears from 60 minutes through 7 days after purchase, with 24 hours of postponement and a skip for that opportunity. The first recorded cookie transaction takes priority. Manual access becomes available with an eligible purchase. The journey uses actual valid feedback and explicit selection timestamps. Ratings do not add visits, certificate progress, or purchase conversions.
+
+Taste analysis shows most purchased, highest rated and the explicitly chosen favorite as separate values. It uses the existing declared preference field with source metadata. Average and latest ratings use only valid reviews and report sample size. Highest-rated ties use sample count, latest update and product ID. Existing segmentation and product pairing remain in use. A latest 5 or 4 adds 25 or 15 within an eligible type. Eligible timestamped favorites receive 20. A 3 adds zero. A latest 1 or 2 triggers 30 days of avoidance. Availability, consent, dismissal and frequency guards still apply. An equivalent active idea retains its tracking identity and original evidence when its live explanation changes. Historical purchase attribution stays independent of feedback.
+
+Analytics provide valid counts, rating distributions and rates, reason frequencies, branch and product summaries, and subsequent-purchase cohorts. The response numerator and denominator use the same mature seven-day window and count purchase-product experiences. Repeat analysis uses eligible purchases after the latest feedback write and a complete 30-day observation window. [Metrics and caveats](feedback-analytics.md)
+
+## Files
+
+- Created `frontend/src/features/feedback/` with the domain, repository, provider, hooks, selectors, customer components, and development inspector. Added `frontend/src/styles/feedback.css`, `frontend/tests/feedback.test.ts`, and `frontend/tests/e2e/feedback.spec.ts`.
+- Updated routing and the CSS entry point. Integrated home, account preferences, reset, purchase details, journey, simulator, ranking, tracking checks, and recommendation presentation and inspection. Modified `router.tsx` and `styles/index.css`. Customer changes are in `customer.ts`, `customerRepository.ts`, `customerCopy.ts`, `CustomerFields.tsx`, `CustomerPages.tsx`, and `DemoReset.tsx`. Purchase changes are in `catalog.ts`, `PurchasePages.tsx`, `PurchaseSimulator.tsx`, and `scenarios.ts`. Recommendation changes are in `engine.ts`, `repository.ts`, `tracking.ts`, `context.ts`, `copy.ts`, `RecommendationProvider.tsx`, `RecommendationPages.tsx`, and `RecommendationInspector.tsx`.
+- Created the [feedback guide](cookie-feedback.md), [taste and ranking guide](cookie-taste-profile.md), [analytics definitions](feedback-analytics.md), and [inspector guide and scenarios A–K](feedback-inspector.md). Updated README, architecture, roadmap, profile, behavior, purchase domain, simulator, ranking, recommendation inspector, and brand asset documentation.
+- Reused existing dependencies, photos, and design tokens. Official cookie photography, product details, offer terms and feedback policy defaults still require café confirmation.
+
+## Verification
+
+| Check                                                       | Final result                                                                                                                                                                                                                          |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run typecheck`                                         | Passed                                                                                                                                                                                                                                |
+| `npm run lint`                                              | Passed                                                                                                                                                                                                                                |
+| `npm run format:check`                                      | Passed                                                                                                                                                                                                                                |
+| `npm run build`                                             | Passed                                                                                                                                                                                                                                |
+| `npm run test -- --maxWorkers=1`                            | 95 passed, including all 69 existing tests and 26 Phase 5 tests                                                                                                                                                                       |
+| `npm run test:e2e -- --trace off --output <temp-directory>` | 63 passed, 3 intentional project-specific skips, 0 failures                                                                                                                                                                           |
+| Phase 1–4 browser regression                                | 55 passed and 3 intentional skips                                                                                                                                                                                                     |
+| Phase 5 browser scenarios                                   | 8 passed across desktop and mobile Chromium                                                                                                                                                                                           |
+| Production tooling exclusion                                | Simulator, both inspectors, scenario generation and preview clock controls excluded from production routes and JavaScript bundles                                                                                                     |
+| Responsive and accessibility                                | Tested Arabic RTL and English LTR at 320, 375, 390, 430, 768, 1024, 1440 and 1920 px. Automated axe checks passed on selected feedback screens. Browser tests covered native keyboard rating, confirmation focus, and reduced motion. |
+
+The three intentional skips are the mobile menu test on desktop and the two viewport-matrix tests on the mobile project, where the same matrices are covered by desktop Chromium. An existing landing test timed out in the baseline and passed on reruns. An early browser run hit a disk-space error while writing traces. The final run used temporary output and disabled tracing. The first complete browser run caught an extra feedback heading on an ineligible, unrated purchase. The fix passed the unchanged desktop and mobile regression tests.
+
+Reviewed 40 browser screenshots from the two Chromium projects. See the [contact sheet](../artifacts/phase-5/review.jpg), [Arabic first rating form](../artifacts/phase-5/first-cookie-feedback-ar-mobile.png), [English cookie experience](../artifacts/phase-5/cookie-experience-en-desktop.png), [alternative recommendation](../artifacts/phase-5/negative-feedback-alternative-en-desktop.png), and [feedback inspector](../artifacts/phase-5/feedback-inspector-en-desktop.png). Firefox, Safari and manual screen-reader checks were unexecuted. Automated checks cover the tested screens and rules.
+
+## End-to-end scenarios
+
+- **Positive.** The browser started with ten coffee-only visits and the cappuccino and Chocolate Chunk recommendation. It opened the recommended pairing, created a verified pairing purchase, opened feedback from purchase details, and submitted five stars with mixed reasons and a plain-text comment. Cookie Experiences showed an average of 5 with one rating. The same active recommendation ID showed a feedback-aware explanation. The existing click-through attribution was unchanged and the certificate stayed at 11 verified visits.
+- **Negative.** The browser started with one verified Chocolate Chunk purchase. Two stars triggered avoidance and superseded its recommendation in favor of cappuccino with Double Chocolate. The purchase list and certificate stayed at one. An edit to five stars kept the same review ID. Refunding the transaction moved it to the invalidated list with zero valid feedback. The browser then verified opt-out, replacement and scoped reset.
+- **Arabic and multiple cookies.** The timer withheld the first prompt before one hour, restored it after a 24-hour postponement, and kept its manual form available after skipping. A purchase with three Chocolate Chunk Cookies counted as one opportunity. The two other cookie products in a separate transaction generated independent opportunities. Rating all active cookies low produced the neutral recommendation state. Confirmed deletion restored manual rating while keeping the automatic prompt suppressed. Arabic and English toggling preserved feedback.
+
+## Scope for the next phase
+
+Phase 5 provides a local demonstration and data boundaries for future authorized services. Phase 6 remains a separate step. Production identity, data deletion, consent enforcement, and commercial policies require the authoritative service described in the design docs.

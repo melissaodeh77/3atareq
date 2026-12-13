@@ -29,6 +29,7 @@ export function LanguageProvider({ children }: PropsWithChildren) {
     <LanguageContext.Provider
       value={{
         language,
+        setLanguage,
         t: dictionaries[language],
         toggleLanguage: () =>
           setLanguage((current) => (current === "ar" ? "en" : "ar")),

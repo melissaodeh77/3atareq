@@ -1,0 +1,23 @@
+# Recommendation engine
+
+The feature lives under `frontend/src/features/recommendations`. The pure engine ranks candidates, the repository restores and reconciles customer-scoped state, and React renders one active pairing. The home links to `/app/recommendations` and scoped details at `/app/recommendations/:recommendationId`. Phase 3 supplies eligible purchases, cookie counts, and observed product preferences. The engine leaves declared choices in the profile.
+
+## Segments and precedence
+
+Personalization starts off and requires the existing profile setting. The active catalog and dismissal/frequency rules exclude candidates before ranking. Cookie reactivation takes precedence after 14 business calendar days in Asia/Hebron. First-recorded-cookie trial is for at least three eligible drink transactions and no eligible cookie transactions. One cookie transaction enables first-to-repeat. Two or more support repeat or exploration when at least two cookie IDs have been recorded. Exploration looks for an active unrecorded product, with a recorded favorite as fallback. Low-evidence customers get a cold-start pairing. When a recorded product is unavailable, an eligible unrecorded cookie can serve as the fallback.
+
+The drink resolver prefers a confident observed favorite, then a valid declared drink, then cautiously worded limited observed evidence, then general discovery. The policy table lists illustrative choices for each drink. Cappuccino, espresso and iced latte lead with chocolate chunk, latte with oat, and Americano and mocha with double chocolate. Scores use ordered pairing compatibility, observed cookie favorite, declared cookie, and a general discovery default. The engine sorts by descending priority and score, then ascending stable product ID and recommendation type. Machine-readable reason codes appear in the development inspector. Customer copy localizes the pairing and distinguishes self-report from what the demo recorded.
+
+## Current feedback evidence
+
+The engine includes validated latest cookie ratings and the explicitly selected favorite as within-type signals. A latest rating of 1 or 2 excludes that cookie for 30 elapsed days. Positive ratings and eligible explicit favorites can improve candidate position. Current explanation changes can preserve the existing recommendation identity. [Ranking weights and reconciliation](cookie-taste-profile.md)
+
+Live ranking reads the locally configured catalog and validated administrative policy. Availability changes take effect in current customer decisions. Historical recommendation evidence, event times and previously issued offer terms retain their original values. [Admin configuration](admin-configuration.md)
+
+## Lifecycle and storage
+
+One current pairing is reused when the recommendation type, product pair, evidence source and policy version remain relevant. Language, refresh and nickname changes preserve identity. A pairing is valid for seven elapsed days. A dismissed product is ineligible for seven elapsed days and an equivalent new instance is suppressed for 24 hours. Dismissal, save and other customer states derive from the event log. Superseded suggestions remain available if saved, unexpired and still valid for the current products and history. Expiry, purchase changes, and opt-out reconcile through the same local repository. At expiry, an eligible replacement can be generated. Demo opt-out hides personalized pairings and stops new interactions immediately. Earlier events remain local until explicit reset.
+
+Storage uses `atareeq.recommendations.v1`, schema version 1, with a scoped bucket for each demo ID. Each bucket holds recommendation instances, events and at most one offer. The repository validates restored records and references, flags malformed or unsupported data, and provides a session-only fallback. The profile reset coordinates removal with purchases and preserves other customer buckets. Browsers can edit local demo state. This prototype represents rules and workflow rather than a production consent or eligibility system.
+
+Future NestJS contracts could use `GET /customers/me/recommendations`, `GET /customers/me/recommendations/:recommendationId`, `POST /customers/me/recommendations/:recommendationId/events`, `POST /customers/me/recommendations/:recommendationId/save`, `POST /customers/me/recommendations/:recommendationId/dismiss`, and `GET /customers/me/offers`. Production must enforce identity, authorization, consent, availability, event deduplication, recommendation and offer eligibility, redemption, verification, attribution, and analytics on the server.

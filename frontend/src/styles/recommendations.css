@@ -1,0 +1,122 @@
+.recommendation-section {
+  display: grid;
+  gap: 0.8rem;
+  min-inline-size: 0;
+}
+.recommendation-card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-panel);
+  background: var(--color-cream);
+  animation: recommendation-appear 180ms ease-out;
+}
+@keyframes recommendation-appear {
+  from {
+    opacity: 0.85;
+  }
+}
+.recommendation-card figure {
+  min-inline-size: 0;
+  margin: 0;
+}
+.recommendation-card figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(10rem, 38vw, 15rem);
+  object-fit: cover;
+  object-position: center 54%;
+}
+.recommendation-content {
+  display: grid;
+  gap: 0.6rem;
+  min-inline-size: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  align-content: center;
+}
+.recommendation-content h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+  line-height: 1.15;
+}
+.recommendation-content details,
+.recommendation-link,
+.recommendation-quiet,
+.recommendation-saved {
+  color: var(--color-deep-teal);
+}
+.recommendation-content summary,
+.recommendation-link,
+.recommendation-quiet a,
+.recommendation-saved a {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.recommendation-link,
+.recommendation-quiet a,
+.recommendation-saved a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  justify-self: start;
+}
+.recommendation-content summary {
+  min-block-size: 2.25rem;
+  padding-block: 0.25rem;
+}
+.recommendation-offer {
+  background: var(--color-mist);
+  padding: 0.85rem 1rem;
+  border-inline-start: 3px solid var(--color-gold);
+  border-radius: var(--radius-button);
+  display: grid;
+  gap: 0.3rem;
+}
+.recommendation-prices,
+.recommendation-prices > div {
+  display: grid;
+  gap: 0.3rem;
+}
+.recommendation-prices > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding-block: 0.5rem;
+  border-block-end: 1px solid var(--color-line);
+}
+.recommendation-prices img {
+  border-radius: var(--radius-button);
+  inline-size: 3.75rem;
+  grid-column: 1 / -1;
+}
+.recommendation-prices dd {
+  margin: 0;
+  color: var(--color-muted);
+}
+.recommendation-inspector {
+  padding-block: 1.25rem 3rem;
+  max-inline-size: 67rem;
+}
+.recommendation-inspector pre {
+  inline-size: 100%;
+  max-block-size: 20rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.6rem;
+  background: var(--color-paper);
+}
+@media (width >= 42rem) {
+  .recommendation-card {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .recommendation-card figure {
+    position: relative;
+    min-block-size: 19rem;
+  }
+  .recommendation-card figure img {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+  }
+}

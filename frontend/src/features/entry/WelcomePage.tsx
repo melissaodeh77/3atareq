@@ -24,7 +24,12 @@ export function WelcomePage() {
         <p className="entry-lead">{t.entry.welcomeLead}</p>
         <p className="entry-description">{t.entry.welcomeBody}</p>
         <div className="entry-actions">
-          <ActionLink to={onboardingDestination(context)}>{t.start}</ActionLink>
+          <ActionLink
+            to={onboardingDestination(context)}
+            state={{ fromWelcome: true }}
+          >
+            {t.start}
+          </ActionLink>
           <ActionLink to="/#experience" variant="secondary" icon="none">
             {t.entry.welcomeMore}
           </ActionLink>

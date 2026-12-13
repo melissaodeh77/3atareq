@@ -36,7 +36,7 @@ test("public journey, anchored navigation, and browser history", async ({
     .getByRole("link", { name: "ابدأ رحلتك", exact: true })
     .click();
   await expect(page).toHaveURL("/onboarding");
-  await expect(page.getByText("قريباً في المرحلة الثانية")).toBeVisible();
+  await expect(page.getByText("تجربة محلية", { exact: true })).toBeVisible();
   await page.goBack();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/كل مشوار/);
   await page.goForward();
@@ -110,9 +110,11 @@ test("direct staff, admin, privacy and missing routes", async ({ page }) => {
 test("keyboard users can bypass header navigation", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "تخطّى للمحتوى" });
+  await expect(skip).toHaveCSS("clip-path", "inset(50%)");
+  await page.keyboard.press("Tab");
   await expect(skip).toBeFocused();
+  await expect(skip).toHaveCSS("clip-path", "none");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("main")).toBeFocused();
   await page.keyboard.press("Tab");

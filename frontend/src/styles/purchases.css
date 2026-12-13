@@ -1,0 +1,258 @@
+.purchase-page > header p:last-child {
+  max-inline-size: 46rem;
+}
+
+.purchase-progress,
+.purchase-overview,
+.purchase-form-grid,
+.purchase-filters,
+.purchase-list,
+.purchase-lines {
+  display: grid;
+  gap: 0.85rem;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.purchase-count {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.purchase-count strong {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.purchase-filters legend {
+  padding-inline: 0.35rem;
+  margin-inline-start: 0.45rem;
+  color: var(--color-deep-teal);
+  font-weight: 700;
+}
+
+.purchase-filters > .demo-field,
+.purchase-form-grid > .demo-field {
+  inline-size: 100%;
+}
+
+.purchase-list,
+.purchase-lines,
+.purchase-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.purchase-card {
+  gap: 0.65rem;
+  padding-block: 1rem;
+}
+
+.purchase-recent {
+  inline-size: 100%;
+}
+
+.purchase-timeline {
+  animation: purchase-appear 180ms ease-out;
+}
+
+@keyframes purchase-appear {
+  from {
+    opacity: 0.8;
+  }
+}
+
+.purchase-card-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  inline-size: 100%;
+}
+
+.purchase-card-heading time,
+.purchase-timeline time {
+  color: var(--color-muted);
+  font-size: 0.93rem;
+}
+
+.purchase-card-heading strong {
+  white-space: nowrap;
+}
+
+.purchase-products,
+.purchase-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
+.purchase-products bdi {
+  white-space: nowrap;
+}
+
+.purchase-states span {
+  padding: 0.25rem 0.5rem;
+  background: var(--color-mist);
+  color: var(--color-deep-teal);
+  border-radius: var(--radius-button);
+  font-size: 0.88rem;
+}
+
+.purchase-lines li {
+  display: grid;
+  gap: 0.3rem;
+  padding-block: 0.7rem;
+  border-block-end: 1px solid var(--color-line);
+}
+
+.purchase-lines h3 {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.purchase-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+}
+
+.purchase-line dt {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.purchase-line dd {
+  font-weight: 650;
+}
+
+.purchase-timeline {
+  padding-inline-start: 0.75rem;
+}
+
+.purchase-timeline li {
+  position: relative;
+  border-inline-start: 2px solid var(--color-line);
+  padding: 0.45rem 1.15rem 1rem;
+}
+
+.purchase-timeline li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -0.38rem;
+  inset-block-start: 0.9rem;
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  border: 2px solid var(--color-teal);
+  border-radius: 50%;
+  background: var(--color-paper);
+}
+
+.purchase-timeline [data-achieved="true"]::before {
+  background: var(--color-deep-teal);
+}
+
+.purchase-timeline li > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  align-items: baseline;
+}
+
+.purchase-timeline li span {
+  color: var(--color-gold-ink);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.purchase-timeline h2 {
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  line-height: 1.35;
+  font-weight: 650;
+}
+
+.observed-purchases small {
+  display: block;
+}
+
+.purchase-builder-row {
+  display: grid;
+  align-items: end;
+  gap: 0.65rem;
+  padding-block: 0.65rem;
+  border-block-end: 1px solid var(--color-line);
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.purchase-builder-row .button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.purchase-simulator {
+  padding-block: 1.4rem 3rem;
+  max-inline-size: 67rem;
+}
+
+.purchase-simulator button:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+@media (width >= 31rem) {
+  .purchase-filters,
+  .purchase-form-grid,
+  .purchase-builder-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+}
+
+@media (width >= 52rem) {
+  .purchase-card {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) auto;
+    grid-template-areas:
+      "summary products details"
+      "summary states details";
+    align-items: center;
+    column-gap: clamp(0.8rem, 2vw, 1.5rem);
+  }
+
+  .purchase-card-heading {
+    grid-area: summary;
+    flex-direction: column;
+  }
+
+  .purchase-card .purchase-products {
+    grid-area: products;
+  }
+
+  .purchase-card .purchase-states {
+    grid-area: states;
+  }
+
+  .purchase-card > .button {
+    grid-area: details;
+  }
+
+  .purchase-overview {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .purchase-filters,
+  .purchase-builder-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .observed-purchases {
+    grid-column: 1 / -1;
+  }
+
+  .observed-purchases .preference-summary {
+    max-inline-size: 46rem;
+  }
+}

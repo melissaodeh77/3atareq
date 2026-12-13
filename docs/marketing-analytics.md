@@ -1,0 +1,7 @@
+# Marketing analytics
+
+The shared selectors group data by customer and resolve eligible chronological purchases before applying report filters. Marketing questions can be answered by comparing recorded coffee and cookie histories, orders with cookie pairings, recommendation exposure, associated purchases, valid feedback, and certificate progress.
+
+The strict cookie funnel counts unique customers at each stage. Every later stage depends on the same customer and the preceding stage. It begins with an eligible in-scope coffee purchase. A generated first-trial recommendation is the observable evidence for the next stage. A qualified impression comes before the click, and the eligible attributed first cookie sale follows the qualifying touch. A later distinct cookie transaction is the repeat stage. View-through associations are presented alongside the strict path. The recommendation association window remains seven days.
+
+Insights use explicit sample thresholds and report the backing metric. The default minimum for comparisons is 20 relevant observations. For example, branch attachment is compared only when the branch has at least 20 drink transactions. Repeated improvement signals require at least five matching reasons within at least 20 ratings. Opportunities are proposed tests or further investigations. An observed association does not show that a drink, branch, recommendation or rating caused a later sale.

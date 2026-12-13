@@ -1,0 +1,205 @@
+.live-frame {
+  min-height: 100vh;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+.live-header,
+.live-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-block-end: 1px solid var(--color-line);
+  padding: 0.75rem clamp(1rem, 5vw, 4rem);
+}
+.live-header {
+  background: var(--color-paper);
+}
+.live-header .brand-mark {
+  width: 4rem;
+  height: auto;
+}
+.live-footer {
+  border-block-start: 1px solid var(--color-line);
+  border-block-end: 0;
+}
+.live-main {
+  width: min(100%, 70rem);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.live-main,
+.live-panel,
+.live-card,
+.live-list li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.live-panel,
+.live-card {
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  background: var(--color-paper);
+  padding: clamp(1rem, 4vw, 2rem);
+}
+.live-panel + .live-panel {
+  margin-top: 1rem;
+}
+.live-panel h1 {
+  font-weight: 700;
+  color: var(--color-deep-teal);
+  font-size: clamp(1.65rem, 6vw, 2.75rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.live-panel h2 {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.live-panel p,
+.live-panel ul {
+  margin-block: 0.65rem;
+}
+.live-card {
+  background: var(--color-mist);
+  margin-block: 1rem;
+}
+.live-nav,
+.live-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.live-nav {
+  margin-bottom: 1rem;
+}
+.live-frame button,
+.live-nav a,
+.live-actions > a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--color-teal);
+  border-radius: 0.75rem;
+}
+.live-frame button {
+  background: var(--color-deep-teal);
+  color: var(--color-white);
+}
+.live-frame button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.live-main a:not(.brand-link),
+.live-footer a {
+  color: var(--color-deep-teal);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.live-frame :focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 3px;
+}
+.live-form,
+.live-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.live-form {
+  max-width: 34rem;
+  justify-items: start;
+}
+.live-form label {
+  display: grid;
+  gap: 0.3rem;
+  width: 100%;
+}
+.live-form :is(input:not([type="checkbox"]), select, textarea) {
+  width: 100%;
+  min-height: 44px;
+  background: white;
+  border: 1px solid var(--color-muted);
+  border-radius: 0.65rem;
+  padding: 0.45rem 0.7rem;
+  color: var(--color-ink);
+}
+.live-list > li,
+.live-banner {
+  padding: 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.85rem;
+  background: var(--color-mist);
+}
+.live-banner {
+  margin-block-end: 1rem;
+}
+.live-frame .live-toggle {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  min-height: 44px;
+}
+.live-toggle input {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+  accent-color: var(--color-deep-teal);
+}
+.live-toggle small {
+  display: block;
+}
+.live-error {
+  color: #91270d;
+  border-inline-start: 4px solid #91270d;
+  padding-inline-start: 0.6rem;
+}
+.live-progress {
+  display: grid;
+  gap: 0.4rem;
+  margin-block: 1rem;
+}
+.live-progress progress {
+  width: min(100%, 28rem);
+  accent-color: var(--color-teal);
+}
+.live-certificate {
+  color: var(--color-white);
+  background: var(--color-deep-teal);
+  border: 3px double var(--color-gold);
+}
+.live-certificate button {
+  border-color: var(--color-gold);
+}
+.live-frame video {
+  width: min(100%, 32rem);
+  background: var(--color-ink);
+}
+.live-skip {
+  position: fixed;
+  inset: 0 auto auto 0;
+  transform: translateY(-125%);
+  z-index: 3;
+  padding: 0.75rem;
+  background: var(--color-paper);
+}
+.live-skip:focus {
+  transform: none;
+}
+.live-data {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.7rem;
+  margin-block: 1rem;
+}
+.live-data > div {
+  border: 1px solid var(--color-line);
+  border-radius: 0.85rem;
+  padding: 0.8rem;
+  background: var(--color-mist);
+}
+.live-data dd {
+  font-size: 1.35rem;
+  font-weight: 700;
+}

@@ -1,28 +1,83 @@
 # Frontend architecture
 
+The workspace has two separate frontend entry paths. The connected build imports the authenticated router and uses the Nest API. Demo development and the separate demo artifact import the existing browser-backed application.
+
+```mermaid
+flowchart LR
+  C[Customer browser] --> A[Nest API]
+  S[Staff browser] --> A
+  M[Admin browser] --> A
+  A --> D[MongoDB replica set]
+  A --> B[Shared domain rules]
+  H[Isolated demo browser] --> B
+```
+
+```mermaid
+erDiagram
+  USER ||--o{ REFRESH_SESSION : authenticates
+  USER ||--o| CUSTOMER_PROFILE : owns
+  CUSTOMER_PROFILE ||--o{ PURCHASE_TOKEN : issues
+  PURCHASE_TOKEN ||--o| PURCHASE : verifies
+  BRANCH ||--o{ PURCHASE : records
+  PURCHASE ||--o{ COOKIE_FEEDBACK : qualifies
+  CUSTOMER_PROFILE ||--o{ RECOMMENDATION : receives
+  RECOMMENDATION ||--o{ RECOMMENDATION_EVENT : records
+  PURCHASE ||--o| PURCHASE_ATTRIBUTION : associates
+  CUSTOMER_PROFILE ||--o| CERTIFICATE : earns
+  CUSTOMER_PROFILE ||--o{ NOTIFICATION : receives
+  NOTIFICATION ||--o{ NOTIFICATION_EVENT : records
+```
+
+```mermaid
+flowchart LR
+  A[Verified completed receipt] --> B[Purchase behavior]
+  A --> C[Eligible cookie review]
+  C --> D[Taste evidence and avoidance]
+  B --> E[Versioned recommendation rules]
+  D --> E
+  E --> F[Current eligible suggestion]
+  F --> G[Seen, saved, clicked or dismissed]
+  B --> H{15 eligible receipts}
+  H --> I[Issue or restore certificate]
+  R[Refund or cancellation] --> B
+  H --> J[Revoke when eligibility is lost]
+```
+
+See [authentication and purchase sequences](connected-mode.md), the [notification lifecycle](location-engine.md), and the [analytics data flow](admin-analytics-api.md).
+
 ## Feature boundaries
 
-- `src/app` owns route configuration, layouts, route focus, error boundaries, and page metadata. The public landing, entry pages, and application previews load as separate route modules.
+- `src/app` owns route configuration, layouts, route focus, error boundaries, and page metadata. Route modules load the landing, entry, customer, and workplace experiences independently.
 - `src/features/landing` presents the public story, a sample recommendation, the six-step journey, and an illustrative certificate.
-- `src/features/entry` presents cup welcome and onboarding. Both consume the same typed entry-context parser from `src/services`.
-- `src/features/previews` contains the customer space and the public staff and administration previews. Customer navigation resolves to individual URLs with small, localized preview states.
+- `src/features/entry` presents cup welcome and the five onboarding steps. Both use the typed entry-context parser from `src/services`.
+- `src/features/customer` owns the demo domain, bilingual choice labels, repository, forms, home, and account editor.
+- `src/features/purchases` owns shared catalogs, validated purchase storage, pure behavior analysis, history, timeline and milestone surfaces. The Vite development route lazily imports the simulator.
+- `src/features/feedback` owns purchase-product opportunities, private feedback persistence, prompt timing, taste summaries, and local satisfaction selectors. Cookie Experiences and the rating form use the same validated repository. The inspector is lazily imported in development.
+- `src/features/recommendations` owns the pure ranking and attribution rules, localized pairings, visibility tracking and a scoped demo repository. Its development inspector is lazily imported and excluded from the production build.
+- `src/features/previews` contains the customer layout and the public staff and administration previews.
 - `src/components` holds shared buttons, navigation, brand marks, icon tiles, loading and status states, and section headings. Future forms, dialogs, and notifications can use the same tokens, semantic controls, and visible focus treatment when a workflow needs them.
 - `src/i18n` owns bilingual dictionaries and sets document language and direction. CSS uses logical properties and directional icons follow the active language.
 - `src/styles` defines Tailwind theme and CSS tokens, with responsive rules for the current pages.
 
+- `src/features/certificates` owns issuance, artwork, export and presentation state.
+- `src/features/staff` owns QR, demo sessions, audited receipts and staff operations.
+- `src/features/admin` and `src/features/analytics` provide admin routes, reporting, policy configuration and pure aggregate selectors. The demo dataset generator loads in development only.
+
 ## Data and state
 
-The first phase consists of localized editorial content. The cup entry service accepts one allowlisted `source=cup-qr` value and returns `EntryContext | undefined`. Forward links reconstruct the query string from the typed result. Unknown parameters and duplicate source values are excluded. The source indicates entry channel and carries no authentication or purchase evidence.
+The cup entry service accepts one allowlisted `source=cup-qr` value and returns `EntryContext | undefined`. Forward links reconstruct the query string from the typed result. Unknown parameters and duplicate source values are excluded. A demo draft persists its entry channel on creation. Connected authentication and purchase verification use the NestJS API. The demo keeps its local repositories.
 
-URL state owns navigation and cup context. Component state owns transient controls such as the mobile disclosure. The language context owns locale and writes only the locale to local storage. React Router restores scroll position through its session-scoped state. A TanStack Query provider is ready for server state when an asynchronous feature lands.
+URL state owns navigation and initial cup context. The customer repository owns the versioned local demo record and validates restored data. The customer provider exposes that repository through React context, and route components subscribe with `useSyncExternalStore`. Component state holds transient UI such as mobile navigation and unsaved profile edits. The language context persists the global locale independently. React Router restores scroll position through its session-scoped state.
 
-Implement a feature’s data contract near the consuming feature. Define typed requests and results at the boundary, validate external JSON before converting it to frontend types, and expose errors in shapes that support localized feedback. Keep REST adapters in the data layer and call them from feature query and mutation hooks. In tests, substitute an in-memory adapter behind the same contract. No server-backed feature requires an adapter during this phase.
+The purchase repository has its own versioned storage and customer scope. The home, history, detail, journey and certificate consume the same published snapshot. Behavior is derived on read and the simulator updates transactions through that repository. Define typed requests near their feature and validate external JSON before it reaches the UI. The demo injects storage, ID generation and time in tests. The TanStack Query provider is available for future asynchronous REST state. [Customer profile architecture](customer-profile.md) · [Purchase domain](purchase-domain.md)
 
-## Backend integration in later phases
+The feedback provider observes purchases and profiles to reconcile local records. Consumer hooks derive eligibility and taste from the latest repository snapshots. The recommendation coordinator subscribes to feedback changes and evaluates current taste evidence with existing ranking rules. The repositories are the source of truth for these local features.
 
-The future NestJS modular monolith can expose REST endpoints organized by customer profile, purchases, recommendations, feedback, certificates, staff, and analytics. Enforce authentication, authorization, purchase validation, and administrative permissions on the backend. Treat all browser data and QR parameters as untrusted signals.
+The shared commerce and directory stores extend the existing local record architecture. Staff and customer share the purchase repository. Administrative analytics read the same purchase, feedback, certificate and recommendation stores. [Shared demo data](shared-demo-data.md) · [Integration](frontend-integration.md)
 
-MongoDB Atlas and Mongoose belong to the backend. Keep persistence documents and database identifiers behind the API’s DTO mapping. Add indexes, authorization filters, idempotency, and consistency rules alongside the corresponding backend workflows.
+## Backend and Phase 13
+
+The NestJS API owns authentication, catalog and branch access, QR purchase confirmation, transaction audit and engagement decisions. MongoDB Atlas and Mongoose run in the backend workspace. Both applications use shared pure business rules. The Vite routes continue to use the local demo. Phase 13 will connect authenticated routes to the API. [Backend architecture](backend-architecture.md) · [Phase 13 plan](phase-13-integration-plan.md)
 
 ## Static hosting and future PWA
 

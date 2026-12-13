@@ -1,0 +1,182 @@
+import {
+  catalogDrinks,
+  choiceNames,
+  favoriteCookieIds,
+} from "../purchases/catalog";
+
+const ar = {
+  demo: "تجربة محلية",
+  intro: "كل مشوار معنا إله حكاية، وهاي بداية حكايتك.",
+  privacy:
+    "ملف تجريبي محفوظ على هالمتصفح. الحسابات الحقيقية رح تتوفر بمرحلة لاحقة. استخدم اسم مستعار من اختيارك.",
+  nickname: "اسم مستعار (اختياري)",
+  nicknameHint: "حتى ٣٢ حرف. استخدم حروف ومسافات أو شرطة.",
+  nicknameError:
+    "اكتب اسم مستعار من حروف، بحد أقصى ٣٢ حرف، أو اترك الخانة فاضية.",
+  steps: ["عنّك", "قهوتك", "الكوكيز", "تفضيلاتك", "البداية"],
+  titles: [
+    "خلينا نتعرف عليك.",
+    "شو قهوتك المعتادة؟",
+    "شو حكايتك مع الكوكيز؟",
+    "خلّي التجربة على راحتك.",
+    "هسا بلّشت حكايتنا.",
+  ],
+  progress: "تقدّم الإعداد",
+  back: "رجوع",
+  next: "كمّل",
+  skip: "تخطّى",
+  resume: "كمّل من محل ما وقفت",
+  enter: "يلا نبلّش",
+  returning: "أهلاً برجعتك، فيك تكمّل من محل ما وقفت.",
+  drink: "قهوتك المفضّلة",
+  drinkIntro: "اختار مشروب واحد بتحب تبدأ فيه، أو كمّل من غير اختيار.",
+  catalog: "الخيارات والصور للتجربة.",
+  cookie: "الكوكيز المفضّلة",
+  cookieExperience: "تجربتك مع الكوكيز",
+  cookieIntro:
+    "احكيلنا عن تجربتك إذا بتحب. جوابك تفضيل شخصي، والزيارات الموثقة إلها سجلّها.",
+  optionalCookie: "إذا عندك نوع مفضّل، اختاره.",
+  noChoice: "بدون اختيار",
+  noDrink: "لسّه ما اخترت مشروب مفضّل.",
+  languages: "لغة التجربة",
+  settings: "إعدادات التجربة",
+  preferences: "تفضيلاتك المعلنة",
+  recommendations: "اقتراحات حسب ذوقك",
+  recommendationsHint:
+    "اختار إذا بتحب تشوف اقتراحات مبنية على اختياراتك وطلباتك وتقييماتك التجريبية. عرض الاقتراحات وتفاعلك معها بينحفظوا على هالمتصفح.",
+  locationReminders: "تذكير بقرب الفروع مستقبلاً",
+  locationHint:
+    "بنحفظ اختيارك هون. تشغيل التذكير رح يحتاج إذن منفصل لما تتوفّر الميزة.",
+  promotions: "تنبيهات العروض مستقبلاً",
+  promotionsHint:
+    "بنحفظ اختيارك هون. تشغيل التنبيهات رح يحتاج إذن منفصل لما تتوفّر الميزة.",
+  completion: "من اليوم، كل مشوار مع عَ الطريق رح يكون إله معنى جديد.",
+  hello: "أهلًا فيك",
+  homeLead: "هسا صرنا نعرف شوي عن ذوقك.",
+  journey: "لسّه بأول المشوار.",
+  journeyBody: "كل زيارة موثقة معنا رح تضيف فصل جديد لحكايتك.",
+  progressLabel: "زيارات موثقة",
+  account: "ملفّي وإعداداتي",
+  created: "تاريخ إنشاء الملف التجريبي",
+  missing: "ابدأ رحلتك عشان يظهر ملفّك هون.",
+  save: "احفظ التعديلات",
+  saved: "تم حفظ تعديلاتك على هالمتصفح.",
+  memorySaved: "تعديلاتك متاحة بهالجلسة.",
+  invalid: "تعذّر قراءة بيانات التجربة السابقة. فيك تبدأ تجربة جديدة.",
+  unavailable:
+    "التخزين المحلي مش متاح. خياراتك بتضل بهالجلسة وقد تختفي إذا حدّثت الصفحة.",
+  writeError: "تعذّر الحفظ على المتصفح. تغييراتك الحالية موجودة بهالجلسة.",
+  resetError: "تعذّر حذف النسخة المحفوظة. جرّب مرة ثانية.",
+  reset: "صفّر التجربة",
+  resetTitle: "متأكد بدّك تصفّر التجربة؟",
+  resetBody:
+    "رح ينمسح ملفّك التجريبي ومشترياته واقتراحاته وتقييماته أو مسوّدة الإعداد المحفوظة على هالمتصفح. لغة الموقع رح تضل محفوظة.",
+  confirmReset: "نعم، صفّر التجربة",
+  cancel: "إلغاء",
+  enabled: "مفعّل كتفضيل",
+  disabled: "متوقّف",
+  drinks: {
+    ...choiceNames(catalogDrinks, "ar"),
+    other: "مشروب ثاني",
+    unsure: "لسّه مش متأكد",
+  },
+  cookies: choiceNames(favoriteCookieIds, "ar"),
+  experiences: {
+    never: "لسّه ما جربتها",
+    once: "جربتها مرة",
+    sometimes: "بجربها من وقت لوقت",
+    regularly: "الكوكيز جزء من طلبي",
+    unsure: "مش متأكد",
+  },
+};
+
+const en: typeof ar = {
+  demo: "Local demo",
+  intro: "Every visit has a story. Let’s start yours.",
+  privacy:
+    "Your demo profile lives in this browser. Real accounts will arrive in a later phase. Choose a made-up nickname.",
+  nickname: "Nickname (optional)",
+  nicknameHint: "Up to 32 characters. Use letters, spaces, or a hyphen.",
+  nicknameError:
+    "Enter a nickname using up to 32 characters, starting with a letter, or leave it blank.",
+  steps: ["About you", "Your drink", "Cookies", "Preferences", "All set"],
+  titles: [
+    "Let’s get to know you.",
+    "What’s your usual coffee?",
+    "What’s your cookie story?",
+    "Make it feel like yours.",
+    "Here’s where our story begins.",
+  ],
+  progress: "Onboarding progress",
+  back: "Back",
+  next: "Continue",
+  skip: "Skip",
+  resume: "Pick up where you left off",
+  enter: "Let’s get started",
+  returning: "Welcome back. Your choices are here when you’re ready.",
+  drink: "Favorite drink",
+  drinkIntro:
+    "Pick one drink you love to start with, or continue without choosing.",
+  catalog: "Illustrative items and photos for this demo.",
+  cookie: "Favorite cookie",
+  cookieExperience: "Your cookie experience",
+  cookieIntro:
+    "Tell us what you’ve tried, if you like. Your answer is a personal preference. Verified visits have their own record.",
+  optionalCookie: "Choose a favorite if you have one.",
+  noChoice: "No selection",
+  noDrink: "You haven’t picked a favorite drink yet.",
+  languages: "App language",
+  settings: "Experience settings",
+  preferences: "Your declared preferences",
+  recommendations: "Suggestions for my tastes",
+  recommendationsHint:
+    "Choose whether to see suggestions based on your choices, demo purchases, and ratings. Views and interactions are saved in this browser.",
+  locationReminders: "Nearby shop reminders in the future",
+  locationHint:
+    "This saves your choice. Reminders will require separate permission when available.",
+  promotions: "Offer notifications in the future",
+  promotionsHint:
+    "This saves your choice. Notifications will require separate permission when available.",
+  completion: "Here’s to giving each visit to A Tareeq a little more meaning.",
+  hello: "Welcome",
+  homeLead: "Now we know a little about your tastes.",
+  journey: "Your journey is just beginning.",
+  journeyBody: "Every verified visit will add a chapter to your story.",
+  progressLabel: "Verified visits",
+  account: "Profile and settings",
+  created: "Demo profile created",
+  missing: "Start your journey to see your profile here.",
+  save: "Save changes",
+  saved: "Your changes are saved in this browser.",
+  memorySaved: "Your changes are available for this session.",
+  invalid:
+    "We couldn’t read your previous demo data. You can start a new demo.",
+  unavailable:
+    "Browser storage is unavailable. Your choices will stay in this session and may disappear if you refresh.",
+  writeError:
+    "The browser couldn’t save your changes. They’re still available for this session.",
+  resetError: "The saved demo couldn’t be removed. Please try again.",
+  reset: "Reset demo",
+  resetTitle: "Reset your demo experience?",
+  resetBody:
+    "This removes your demo profile, simulated purchases, recommendations, and cookie feedback, or your saved onboarding draft. The site keeps your language setting.",
+  confirmReset: "Yes, reset demo",
+  cancel: "Cancel",
+  enabled: "Preferred",
+  disabled: "Off",
+  drinks: {
+    ...choiceNames(catalogDrinks, "en"),
+    other: "Another drink",
+    unsure: "Not sure yet",
+  },
+  cookies: choiceNames(favoriteCookieIds, "en"),
+  experiences: {
+    never: "I haven’t tried them yet",
+    once: "I’ve tried them once",
+    sometimes: "I have one from time to time",
+    regularly: "Cookies are part of my usual order",
+    unsure: "I’m not sure",
+  },
+};
+
+export const customerCopy = { ar, en };

@@ -5,6 +5,7 @@ export const languageKey = "atareeq.language";
 
 export const LanguageContext = createContext<{
   language: Language;
+  setLanguage: (language: Language) => void;
   t: (typeof dictionaries)[Language];
   toggleLanguage: () => void;
 } | null>(null);

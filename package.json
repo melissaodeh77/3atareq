@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "frontend"
+    "frontend",
+    "backend",
+    "packages/shared-domain"
   ],
   "engines": {
     "node": "^22.12 || >=24"
@@ -12,13 +14,27 @@
   "scripts": {
     "dev": "npm run dev -w frontend --",
     "build": "npm run build -w frontend",
+    "build:demo": "npm run build:demo -w frontend",
     "preview": "npm run preview -w frontend --",
     "typecheck": "npm run typecheck -w frontend",
     "lint": "eslint frontend",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "npm run test -w frontend --",
-    "test:e2e": "npm run test:e2e -w frontend --"
+    "test:e2e": "npm run build:demo && npm run test:e2e -w frontend --",
+    "test:e2e:connected": "npm run build && npm run build:backend && npm run test:e2e:connected -w frontend --",
+    "dev:frontend": "npm run dev -w frontend --",
+    "dev:connected": "npm run dev:connected -w frontend --",
+    "dev:backend": "npm run dev -w backend",
+    "dev:all": "concurrently --kill-others-on-fail -n frontend,backend \"npm:dev:frontend\" \"npm:dev:backend\"",
+    "build:backend": "npm run build -w backend",
+    "typecheck:backend": "npm run typecheck -w backend",
+    "lint:backend": "npm run lint -w backend",
+    "test:backend": "npm run test -w backend",
+    "test:backend:e2e": "npm run test:e2e -w backend",
+    "db:index": "npm run db:index -w backend",
+    "db:seed": "npm run db:seed -w backend --",
+    "openapi:export": "npm run openapi:export -w backend"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.0",
@@ -27,6 +43,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "globals": "^16.5.0",
     "prettier": "^3.7.0",
-    "typescript-eslint": "^8.48.0"
+    "typescript-eslint": "^8.48.0",
+    "concurrently": "10.1.0"
   }
 }

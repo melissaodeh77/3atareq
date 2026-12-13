@@ -1,0 +1,7 @@
+# Administrative demo dashboard
+
+Open [management overview](http://localhost:5173/admin). The sidebar and mobile menu link to customers, cookie funnel, purchases, products, branches, recommendations, feedback, certificates, notifications, reports and settings. Customer details use `/admin/customers/:customerId`. The dashboard uses the existing customer, purchase, feedback, recommendation and certificate repositories. An empty browser shows an empty dashboard until a demo profile and transactions exist.
+
+Report filters are stored in URL search parameters and preserved by main navigation. The date values use Asia/Hebron. A filter can select a business period, branch, product or transaction status. Registration totals and current certificate totals are lifetime measures, while the certificate issuance date trend uses the selected period. Customer details show lifetime derived preference data and aggregate feedback, with no raw comments.
+
+Executive overview displays nine derived indicators, a day-level transaction chart and accessible data table, a strict customer funnel, branch and product comparisons, time-of-day totals, customer lifecycle counts and descriptive opportunities. Recharts loads only with the trend view. Tables paginate and allow keyboard scrolling on narrow screens. The notifications page indicates the Phase 6 data dependency. [Recharts documentation](https://www.npmjs.com/package/recharts)

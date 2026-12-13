@@ -83,15 +83,14 @@ const ar = {
     welcomeNote: "تجربة بتتذكّر مشاويرك وذوقك، من غير ما تجمع نقاط.",
     welcomeMore: "تعرّف على التجربة",
     onboardTitle: "من هون بتبلّش حكايتك.",
-    onboardBody: "لما يصير إلك ملفّك الشخصي، كل مشوار رح يقرّبنا أكتر من ذوقك.",
+    onboardBody:
+      "اختار مشروبك المفضّل واحكيلنا عن تجربتك مع الكوكيز. خذ راحتك، كل جواب اختياري.",
     benefits: [
-      "اقتراحات على ذوقك",
-      "رحلة مشتريات بتتذكّرها",
-      "اكتشاف أنواع الكوكيز",
-      "شهادة رقمية باسمك",
+      "مشروبك المفضّل",
+      "تجربتك مع الكوكيز",
+      "اللغة والتفضيلات على راحتك",
+      "ملف تجريبي بتقدر تعدّله",
     ],
-    phaseTwo: "قريباً في المرحلة الثانية",
-    phaseDetail: "إنشاء الملف الشخصي رح يتاح مع إطلاق المرحلة الثانية.",
     previewCta: "شوف مساحة رحلتك",
     fromCup: "أهلاً فيك من كوبك",
   },
@@ -130,9 +129,9 @@ const ar = {
   info: {
     privacyTitle: "خصوصيتك في التجربة",
     privacyBody:
-      "الموقع بحفظ اختيار اللغة على جهازك. ممكن رابط الكوب يحدّد إنك وصلت من رمز QR في نفس الزيارة.",
+      "المتصفح بحفظ لغة العرض وملفّك وخياراتك ومشترياتك التجريبية. إذا فعّلت الاقتراحات الشخصية، بنحفظ مشاهداتك وتفاعلك معها هون. تقدر تمسح هالبيانات من الإعدادات.",
     privacyData:
-      "هالمرحلة ما بتطلب اسمك أو موقعك، وما بتسجّل مشترياتك أو تستخدم خدمات تتبّع.",
+      "الاسم المستعار اختياري. رابط الكوب يوضّح طريقة وصولك، وسجلّ الزيارات الموثقة مستقل عنه. التجربة ما بتطلب موقعك أو إذن التنبيهات وما بتستخدم خدمات تتبّع.",
     missingTitle: "هالمشوار أخد لفة.",
     missingBody: "الصفحة اللي بتدوّر عليها مش موجودة. حياك ترجع لبداية الحكاية.",
     errorTitle: "تعذّر تحميل الصفحة.",
@@ -232,15 +231,13 @@ const en: typeof ar = {
     welcomeMore: "Get to know the experience",
     onboardTitle: "Your story starts here.",
     onboardBody:
-      "With a profile of your own, each visit will help us get a little closer to what you love.",
+      "Choose your favorite drink and tell us what you’ve tried. Take your time and answer only what you’d like.",
     benefits: [
-      "Suggestions tailored to you",
-      "A purchase journey to remember",
-      "Discover new cookies",
-      "A digital certificate in your name",
+      "Your favorite drink",
+      "Your cookie experience",
+      "Your language and preferences",
+      "A demo profile you can edit",
     ],
-    phaseTwo: "Coming in Phase 2",
-    phaseDetail: "You’ll be able to create a profile when Phase 2 launches.",
     previewCta: "Preview your journey space",
     fromCup: "Welcome from your cup",
   },
@@ -286,9 +283,9 @@ const en: typeof ar = {
   info: {
     privacyTitle: "Your privacy in this experience",
     privacyBody:
-      "This site saves your language preference on your device. A cup link can tell us that you arrived from a QR code during this visit.",
+      "This browser saves your display language, demo profile, choices and simulated purchases. When personalization is enabled, it also saves pairing views and interactions. Reset the demo from settings to clear this profile data.",
     privacyData:
-      "This phase collects no name, location, or purchase history and uses no tracking services.",
+      "A made-up nickname is optional. A cup link marks where you started, and verified visits have a separate record. The demo requests neither location nor notification permission and uses no tracking services.",
     missingTitle: "This stop took a detour.",
     missingBody:
       "We couldn’t find that page. Come back to where the story starts.",

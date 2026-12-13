@@ -1,4 +1,11 @@
 @import "tailwindcss";
+@import "./customer.css";
+@import "./purchases.css";
+@import "./recommendations.css";
+@import "./feedback.css";
+@import "./certificates.css";
+@import "./workplaces.css";
+@import "./admin.css";
 
 @theme {
   --color-cream: #f7f6f0;
@@ -92,10 +99,10 @@ section[id] {
   inset-inline-start: var(--gutter);
   padding: 0.65rem 1rem;
   background: var(--color-white);
-  transform: translateY(-180%);
+  clip-path: inset(50%);
 }
 .skip-link:focus {
-  transform: none;
+  clip-path: none;
 }
 .eyebrow {
   color: var(--color-teal);

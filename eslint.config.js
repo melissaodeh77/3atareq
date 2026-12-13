@@ -5,9 +5,31 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["**/dist/**", "**/test-results/**", "**/playwright-report/**"] },
+  {
+    ignores: [
+      "**/dist/**",
+      "**/dist-demo/**",
+      "**/test-results/**",
+      "**/connected-test-results/**",
+      "**/playwright-report/**",
+    ],
+  },
   js.configs.recommended,
   tseslint.configs.recommended,
+  {
+    files: ["backend/**/*.{ts,mjs}", "packages/shared-domain/**/*.ts"],
+    languageOptions: { globals: globals.node },
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          ignoreRestSiblings: true,
+        },
+      ],
+    },
+  },
   {
     files: ["frontend/**/*.{ts,tsx}"],
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
