@@ -1,3 +1,4 @@
+import { ProductThumb } from "../features/customer/Member";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import {
@@ -222,6 +223,7 @@ export function CookieExperience() {
           }}
         >
           <h2>
+            <ProductThumb id={editing.productId} />
             {t("تقييم", "Rate")} {name(editing.productId)}
           </h2>
           <label>
@@ -296,6 +298,7 @@ export function CookieExperience() {
       <ul className="live-list">
         {data.data?.opportunities.items.map((row) => (
           <li key={row.purchaseId + row.productId}>
+            <ProductThumb id={row.productId} />
             <span>{name(row.productId)}</span>
             <div>
               <button onClick={() => setEditing(row)}>

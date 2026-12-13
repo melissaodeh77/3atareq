@@ -1,3 +1,5 @@
+import { useLaptop } from "../features/landing/useLaptopHome";
+import { ProductThumb } from "../features/customer/Member";
 import { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
@@ -43,6 +45,7 @@ export function PurchaseHistory({ staff = false }: { staff?: boolean }) {
   const { language } = useLanguage();
   const t = useText();
   const [page, setPage] = useState(1);
+  const wide = useLaptop();
   const base = staff ? "/staff" : "/customers/me";
   const path = staff ? "/staff" : "/app";
   const rows = useRemote<ApiPage<Receipt>>(
@@ -62,6 +65,17 @@ export function PurchaseHistory({ staff = false }: { staff?: boolean }) {
       <ul className="live-list">
         {rows.data?.items.map((row) => (
           <li key={row.id}>
+            {!staff && wide && (
+              <>
+                <ProductThumb id={row.items[0]?.productId} />
+                <small>
+                  {row.items.map((i) => i.name[language]).join(" · ")} ·{" "}
+                  <time dateTime={row.purchasedAt}>
+                    {new Date(row.purchasedAt).toLocaleDateString(language)}
+                  </time>
+                </small>
+              </>
+            )}
             <h2>
               <Link to={`${path}/purchases/${row.id}`}>{row.reference}</Link>
             </h2>
@@ -137,6 +151,7 @@ export function PurchaseDetail({ staff = false }: { staff?: boolean }) {
           <ul className="live-list">
             {row.items.map((item) => (
               <li key={item.productId}>
+                {!staff && <ProductThumb id={item.productId} />}
                 {item.name[language]} × {item.quantity} ·{" "}
                 {money(item.lineTotalMinorUnits, row.currency, language)}
               </li>

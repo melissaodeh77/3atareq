@@ -1,3 +1,4 @@
+import { ProductThumb } from "../customer/Member";
 import { Award, Compass, ReceiptText } from "lucide-react";
 import type { ReactNode } from "react";
 import { useParams, useSearchParams } from "react-router";
@@ -253,6 +254,7 @@ export function PurchaseHistory() {
               <ul className="purchase-products">
                 {row.items.map((item) => (
                   <li key={item.itemId}>
+                    <ProductThumb id={item.productId} />
                     {item.productNameSnapshot[language]}{" "}
                     <bdi>× {number(item.quantity)}</bdi>
                   </li>
@@ -345,6 +347,7 @@ export function PurchaseDetails() {
         <ul className="purchase-lines">
           {purchase.items.map((item) => (
             <li key={item.itemId}>
+              <ProductThumb id={item.productId} />
               <h3>{item.productNameSnapshot[language]}</h3>
               <dl className="purchase-line">
                 <div>

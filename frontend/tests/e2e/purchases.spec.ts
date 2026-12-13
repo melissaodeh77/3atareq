@@ -357,3 +357,39 @@ test("malformed purchase storage reports an honest error and leaves customer pro
   await expect(page.getByText("Your journey is just beginning.")).toBeVisible();
   await inspect(page, info, `purchase-history-error-${info.project.name}`);
 });
+
+test("laptop customer can open their space from the cafe and generate a purchase code", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, "Desktop customer navigation");
+  await seed(page, "en");
+  await page.goto("/");
+  await page
+    .locator(".cafe-bar")
+    .getByRole("link", { name: "My space" })
+    .click();
+  await expect(page.locator(".member-stats")).toContainText("Latte");
+  await page.getByRole("link", { name: "Show a purchase code" }).click();
+  await page.getByRole("button", { name: "Generate purchase code" }).click();
+  await expect(
+    page.getByRole("img", { name: "Customer purchase QR" }),
+  ).toBeVisible();
+  await expect(page.getByTestId("fallback-code")).not.toBeEmpty();
+  const sidebar = page.locator(".member-desk aside");
+  for (const path of [
+    "purchases",
+    "journey",
+    "certificate",
+    "cookies",
+    "recommendations",
+    "account",
+  ]) {
+    await sidebar.locator('a[href="/app/' + path + '"]').click();
+    await expect(page.locator(".member-content")).toHaveAttribute(
+      "data-page",
+      path,
+    );
+    await expect(page.locator(".member-content h1").first()).toBeVisible();
+  }
+});

@@ -16,11 +16,8 @@
   scroll-margin-top: 85px;
 }
 .house-line,
-.house-tools,
-.house-top nav,
 .house-actions,
 .house-actions a,
-.house-tools a,
 .house-origin,
 .house-cta,
 .house-slides,
@@ -33,27 +30,6 @@
 .house-line {
   justify-content: space-between;
 }
-.house-top {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 10;
-  color: white;
-  background: linear-gradient(#001d1e88, transparent);
-  transition: background 0.25s;
-}
-.house-top.solid {
-  background: var(--sea);
-  box-shadow: 0 5px 23px #001f201a;
-}
-.house-top .house-line {
-  height: 86px;
-  border-bottom: 1px solid #ffffff40;
-}
-.house-top nav {
-  gap: clamp(1.4rem, 3vw, 3.4rem);
-  font-weight: 600;
-}
-.house-top nav a:hover,
 .house footer a:hover,
 .house-actions a:not(.house-cta):hover {
   color: var(--honey);
@@ -65,25 +41,6 @@
   background: #006569;
   padding: 7px 10px;
   border-radius: 12px;
-}
-.house-tools {
-  gap: 12px;
-}
-.house-tools a,
-.house .language-switch {
-  background: #003737ad;
-  border: 1px solid #ffffff70;
-  color: white;
-  border-radius: 40px;
-  font-size: 15px;
-  font-weight: 600;
-  padding: 0 18px;
-  min-height: 44px;
-  gap: 8px;
-}
-.house-tools a:hover,
-.house .language-switch:hover {
-  background: var(--bay);
 }
 .house-progress {
   display: grid;

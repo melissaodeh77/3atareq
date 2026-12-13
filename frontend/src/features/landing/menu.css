@@ -4,12 +4,10 @@
   color: #003f40;
   --gutter: 6vw;
 }
-.roast header,
 .roast-intro {
   background: #003f40;
   color: #fffaf1;
 }
-.roast header .frame,
 .roast-tools,
 .roast-tools div,
 .roast-detail fieldset div,
@@ -18,18 +16,6 @@
   align-items: center;
   gap: 20px;
 }
-.roast header .frame {
-  padding-block: 12px;
-  font-weight: 600;
-}
-.roast header .language-switch {
-  margin-inline-start: auto;
-  color: white;
-}
-.roast header .language-switch:hover {
-  background: #006569;
-}
-.roast header a:hover,
 .roast-intro p {
   color: #ffbf6b;
 }

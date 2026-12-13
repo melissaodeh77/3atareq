@@ -349,10 +349,12 @@ export function SettingsFields({
 }
 
 export function PreferenceSummary({
+  hideDrink = false,
   declared,
   settings,
 }: {
   declared: DeclaredPreferences;
+  hideDrink?: boolean;
   settings?: CustomerSettings;
 }) {
   const { copy } = useCustomer();
@@ -360,14 +362,16 @@ export function PreferenceSummary({
   const displayFlag = (flag: boolean) => (flag ? copy.enabled : copy.disabled);
   return (
     <dl className="preference-summary">
-      <div>
-        <dt>{copy.drink}</dt>
-        <dd>
-          {declared.favoriteDrink
-            ? copy.drinks[declared.favoriteDrink]
-            : copy.noDrink}
-        </dd>
-      </div>
+      {!hideDrink && (
+        <div>
+          <dt>{copy.drink}</dt>
+          <dd>
+            {declared.favoriteDrink
+              ? copy.drinks[declared.favoriteDrink]
+              : copy.noDrink}
+          </dd>
+        </div>
+      )}
       {declared.cookieExperience && (
         <div>
           <dt>{copy.cookieExperience}</dt>

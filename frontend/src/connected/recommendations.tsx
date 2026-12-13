@@ -1,3 +1,4 @@
+import { ProductThumb } from "../features/customer/Member";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
@@ -79,6 +80,8 @@ function SuggestionCard({
     products.data?.items.find((item) => item.id === id)?.name[language];
   return (
     <article ref={seen} className="live-card">
+      <ProductThumb id={row.cookie} />
+      <ProductThumb id={row.drink} />
       <h2>{product(row.cookie) ?? t("اقتراح كوكي", "Cookie suggestion")}</h2>
       {row.drink && product(row.drink) && (
         <p>

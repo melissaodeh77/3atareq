@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import {
   ArrowDown,
@@ -15,7 +15,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { BrandLink, BrandMark } from "../../components/Brand";
-import { LanguageSwitch } from "../../components/PublicChrome";
+import { CafeNav } from "../../components/CafeNav";
 import { PageMetadata } from "../../app/PageMetadata";
 import { useLanguage } from "../../i18n/context";
 import {
@@ -195,7 +195,7 @@ export function CoffeeHouse({
 }: Props) {
   const { t, say, ar } = useCopy();
   const start = account ?? (connected ? "/register" : "/onboarding");
-  const [scrolled, setScrolled] = useState(false);
+
   const [slide, setSlide] = useState(0);
   const shots = [
     ["/images/coffee-cookies-1200.webp", t.landing.heroAlt],
@@ -205,50 +205,14 @@ export function CoffeeHouse({
       say("مشروبات عَ الطريق الباردة", "Atareeq iced drinks"),
     ],
   ] as const;
-  const nav = [
-    ["experience", say("المنيو", "Menu")],
-    ["pairing", say("ثنائيات", "Pairings")],
-    ["journey", t.journey],
-    ["certificate", t.certificate],
-    ["branches", say("الفروع", "Branches")],
-  ];
   const Arrow = ar ? ArrowLeft : ArrowRight;
-  useEffect(() => {
-    const scroll = () => setScrolled(window.scrollY > 24);
-    scroll();
-    window.addEventListener("scroll", scroll);
-    return () => window.removeEventListener("scroll", scroll);
-  }, []);
   return (
     <div className="house">
       <PageMetadata />
       <a href="#main-content" className="skip-link">
         {t.skip}
       </a>
-      <header className={scrolled ? "house-top solid" : "house-top"}>
-        <div className="frame house-line">
-          <BrandLink />
-          <nav aria-label={t.mainNav}>
-            {nav.map(([id, title]) => (
-              <Link key={id} to={id === "experience" ? "/menu" : "/#" + id}>
-                {title}
-              </Link>
-            ))}
-          </nav>
-          <div className="house-tools">
-            <LanguageSwitch />
-            {logout}
-            <Link to={account ?? (connected ? "/login" : start)}>
-              <UserRound size={18} />
-              {account
-                ? say("حسابي", "My account")
-                : connected
-                  ? say("تسجيل الدخول", "Sign in")
-                  : t.start}
-            </Link>
-          </div>
-        </div>
-      </header>
+      <CafeNav overlay account={account} logout={logout} />
       <main id="main-content" tabIndex={-1}>
         <div className="house-alert">{notice}</div>
         <section className="house-hero">

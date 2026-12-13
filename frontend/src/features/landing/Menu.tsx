@@ -2,8 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, Search, X, Check } from "lucide-react";
 import { Link, useParams, useSearchParams } from "react-router";
 import { PageMetadata } from "../../app/PageMetadata";
-import { BrandLink } from "../../components/Brand";
-import { LanguageSwitch } from "../../components/PublicChrome";
+
 import { useLanguage } from "../../i18n/context";
 import { notes, photos } from "./menuCopy";
 import { productNames, type ProductId } from "../purchases/catalog";
@@ -224,14 +223,6 @@ export function Menu() {
   return (
     <div className="roast">
       <PageMetadata title={item ? say(...item.name) : title} />
-      <header>
-        <div className="frame">
-          <BrandLink />
-          <Link to="/">{say("الرئيسية", "Home")}</Link>
-          <Link to="/#pairing">{say("الثنائيات", "Pairings")}</Link>
-          <LanguageSwitch />
-        </div>
-      </header>
       <main id="main-content" tabIndex={-1}>
         {id ? (
           item ? (

@@ -1,0 +1,99 @@
+.cafe-bar {
+  background: #003f40;
+  color: #fffaf1;
+  --gutter: 5vw;
+  --frame: 86rem;
+}
+.cafe-bar.house-top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  background: linear-gradient(#001f20ba, transparent);
+  transition: background 0.25s;
+}
+.cafe-bar.house-top.solid {
+  background: #003f40;
+  box-shadow: 0 4px 18px #001f2030;
+}
+.cafe-bar .frame,
+.cafe-bar nav,
+.cafe-tools,
+.cafe-bar .cafe-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cafe-bar .frame {
+  justify-content: space-between;
+  min-height: 82px;
+  border-bottom: 1px solid #ffffff30;
+}
+.cafe-bar nav {
+  font-weight: 600;
+  gap: clamp(14px, 2vw, 38px);
+}
+.cafe-bar nav a {
+  padding: 10px 0;
+  border-bottom: 2px solid transparent;
+}
+.cafe-bar nav a:is(:hover, [aria-current]) {
+  color: #ffcd89;
+  border-color: currentColor;
+}
+.cafe-bar .brand-link {
+  background: #006569;
+  padding: 6px 10px;
+  border-radius: 12px;
+}
+.cafe-bar .brand-mark {
+  width: 76px;
+}
+.cafe-bar .cafe-tools button,
+.cafe-bar .cafe-account {
+  padding: 0 14px;
+  border: 1px solid #ffffff66;
+  background: #003637ad;
+  color: white;
+  min-height: 43px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 15px;
+  gap: 8px;
+  white-space: nowrap;
+}
+.cafe-bar .cafe-tools button:hover {
+  background: #006569;
+}
+.cafe-bar .cafe-account {
+  background: #ffbf6b;
+  color: #003334;
+  border-color: transparent;
+}
+.cafe-bar .cafe-account:hover {
+  background: #ffda9e;
+}
+.cafe-bar :focus-visible {
+  outline: 3px solid #ffcf92;
+  outline-offset: 4px;
+}
+@media (max-width: 1170px) {
+  .cafe-bar {
+    --gutter: 3vw;
+  }
+  .cafe-bar nav {
+    font-size: 14px;
+    gap: 15px;
+  }
+  .cafe-tools {
+    gap: 6px;
+  }
+  .cafe-bar .cafe-tools :is(a, button) {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+}
+@media (width < 64rem) {
+  .cafe-bar {
+    display: none;
+  }
+}
