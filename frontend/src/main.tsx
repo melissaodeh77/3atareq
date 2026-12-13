@@ -8,6 +8,7 @@ import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
 import "@fontsource-variable/inter/wght.css";
 import "./styles/index.css";
+import "./features/entry/entry.css";
 import { LanguageProvider } from "./i18n/LanguageProvider";
 
 const queryClient = new QueryClient();

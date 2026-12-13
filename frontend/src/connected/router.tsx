@@ -1,5 +1,5 @@
 import { CoffeeHouse } from "../features/landing/CoffeeHouse";
-import { useLaptopHome } from "../features/landing/useLaptopHome";
+import { useLaptopHome, useLaptop } from "../features/landing/useLaptopHome";
 import { useEffect } from "react";
 import { QueryClientProvider, useMutation } from "@tanstack/react-query";
 import {
@@ -64,6 +64,7 @@ function Frame() {
       )}
     </>
   );
+  const { pathname: path, search } = useLocation();
   const laptop = useLaptopHome();
   const suggestions = useRemote<{
     active: { drink: string | null; cookie: string } | null;
@@ -72,6 +73,13 @@ function Frame() {
     "/customers/me/certificate-progress",
     laptop && user?.role === "customer",
   );
+  if (/^\/menu(?:\/|$)/.test(path))
+    return (
+      <>
+        <RouteFocus />
+        <Outlet />
+      </>
+    );
   if (laptop)
     return (
       <>
@@ -97,7 +105,7 @@ function Frame() {
       </>
     );
   return (
-    <div className="live-frame">
+    <div className="live-frame" data-entry={path}>
       <a className="live-skip" href="#main-content">
         {t("انتقل إلى المحتوى", "Skip to content")}
       </a>
@@ -110,7 +118,16 @@ function Frame() {
               {t("خروج", "Sign out")}
             </button>
           ) : (
-            <Link to="/login">{t("دخول", "Sign in")}</Link>
+            <Link
+              to={
+                path === "/welcome" ||
+                new URLSearchParams(search).get("source") === "cup-qr"
+                  ? "/login?source=cup-qr"
+                  : "/login"
+              }
+            >
+              {t("دخول", "Sign in")}
+            </Link>
           )}
         </div>
       </header>
@@ -246,6 +263,38 @@ function Landing() {
   const t = useText();
   const { user } = useSession();
   const { pathname } = useLocation();
+  const wide = useLaptop();
+  if (wide && pathname === "/welcome")
+    return (
+      <Panel title={t("عَ الطريق معك", "Atareeq with you")}>
+        <div className="entry-qr">
+          <p>{t("أول رشفة، وأول خطوة.", "First sip, first step.")}</p>
+          <p>
+            {t(
+              "اختار قهوتك المفضّلة، وورجي الموظف رمز الشراء من حسابك عشان تنحسب زيارتك.",
+              "Choose your favorite drink and show your purchase code to the team to record your visit.",
+            )}
+          </p>
+          <div className="live-actions">
+            {user ? (
+              <Link to={destinations[user.role]}>
+                {t("اذهب إلى حسابي", "Go to my account")}
+              </Link>
+            ) : (
+              <>
+                <Link to="/register?source=cup-qr">
+                  {t("ابدأ رحلتك", "Start your journey")}
+                </Link>
+                <Link to="/login?source=cup-qr">
+                  {t("عندي حساب", "Sign in")}
+                </Link>
+              </>
+            )}
+          </div>
+          <Link to="/menu">{t("استكشف المنيو", "Explore menu")}</Link>
+        </div>
+      </Panel>
+    );
   return (
     <Panel title={t("عَ الطريق معك", "Atareeq with you")}>
       <p>
@@ -314,6 +363,12 @@ const router = createBrowserRouter([
     element: <Frame />,
     children: [
       { index: true, element: <Landing /> },
+      {
+        path: "menu/:id?",
+        lazy: async () => ({
+          Component: (await import("../features/landing/Menu")).Menu,
+        }),
+      },
       { path: "welcome", element: <Landing /> },
       { path: "privacy", element: <Privacy /> },
       { path: "login", element: <AuthPage /> },

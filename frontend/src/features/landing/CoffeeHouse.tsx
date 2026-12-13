@@ -27,39 +27,7 @@ import {
 import { policy } from "../../../../packages/shared-domain/src/recommendations/engine";
 import "./coffee-house.css";
 
-const photos = "/images/coffee-house/";
-const notes: Partial<Record<ProductId, [string, string]>> = {
-  cappuccino: [
-    "إسبريسو وحليب دافئ بطبقة رغوة كثيفة.",
-    "Espresso with steamed milk and a thick cap of foam.",
-  ],
-  latte: ["حليب ناعم مع جرعة إسبريسو.", "Silky steamed milk with espresso."],
-  americano: [
-    "إسبريسو وميّ سخنة لنكهة قهوة صافية.",
-    "Espresso and hot water for a clean finish.",
-  ],
-  espresso: ["جرعة قهوة قصيرة ومركّزة.", "A short, concentrated coffee."],
-  mocha: [
-    "قهوة بالحليب ولمسة شوكولاتة.",
-    "Espresso, milk and a touch of chocolate.",
-  ],
-  "iced-latte": [
-    "حليب بارد وإسبريسو على الثلج.",
-    "Chilled milk and espresso over ice.",
-  ],
-  "chocolate-chunk": [
-    "كوكيز طرية بقطع الشوكولاتة.",
-    "Soft cookies dotted with chocolate chunks.",
-  ],
-  "double-chocolate": [
-    "عجينة كاكاو وقطع شوكولاتة غنية.",
-    "Cocoa dough filled with rich chocolate pieces.",
-  ],
-  "oat-cookie": [
-    "كوكيز بطعم الشوفان المحمّص.",
-    "A cookie with a toasted oat finish.",
-  ],
-};
+import { photos, notes } from "./menuCopy";
 const categories: ProductId[][] = [
   ["cappuccino", "iced-latte", "chocolate-chunk", "mocha"],
   ["cappuccino", "latte", "americano", "espresso", "mocha"],
@@ -132,17 +100,22 @@ function MenuPreview() {
           </button>
         ))}
       </div>
-      <small>
-        {say("صور الأصناف توضيحية.", "Product images are illustrative.")}
-      </small>
+      <div className="house-line">
+        <Link to="/menu" className="house-cta">
+          {say("شوف المنيو والأسعار", "View menu and prices")}
+        </Link>
+        <small>
+          {say("صور الأصناف توضيحية.", "Product images are illustrative.")}
+        </small>
+      </div>
       <dialog ref={dialog} aria-labelledby="drink-title">
         <article>
           <img src={photos + item + ".webp"} alt="" width="360" height="360" />
           <div>
             <h3 id="drink-title">{name(item)}</h3>
             <p>{note(item)}</p>
-            <Link to="/#pairing" onClick={() => dialog.current?.close()}>
-              {say("اكتشف الثنائيات", "Explore pairings")} ↓
+            <Link to={"/menu/" + item} onClick={() => dialog.current?.close()}>
+              {say("تفاصيل الصنف", "Item details")} ↓
             </Link>
           </div>
           <button
@@ -257,7 +230,7 @@ export function CoffeeHouse({
           <BrandLink />
           <nav aria-label={t.mainNav}>
             {nav.map(([id, title]) => (
-              <Link key={id} to={"/#" + id}>
+              <Link key={id} to={id === "experience" ? "/menu" : "/#" + id}>
                 {title}
               </Link>
             ))}
@@ -476,7 +449,7 @@ export function CoffeeHouse({
         <div className="frame house-line">
           <BrandLink />
           <p>{t.footerNote}</p>
-          <Link to="/#experience">{say("المنيو", "Menu")}</Link>
+          <Link to="/menu">{say("المنيو", "Menu")}</Link>
           <Link to="/welcome">{t.welcome}</Link>
           <Link to="/privacy">{t.privacy}</Link>
           <a href="tel:1700777000" dir="ltr">

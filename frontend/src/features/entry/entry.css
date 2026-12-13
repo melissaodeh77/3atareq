@@ -1,0 +1,301 @@
+.entry-meter {
+  display: none;
+}
+@media (min-width: 64rem) {
+  .entry-layout,
+  .live-frame:has(.entry-auth, .entry-count, .entry-qr) {
+    --coffee: #003f40;
+    --sand: #fbf6eb;
+    --gold: #ffbf6b;
+    background: var(--sand);
+    color: var(--coffee);
+  }
+  .live-frame:has(.entry-auth, .entry-count, .entry-qr) .live-header,
+  .entry-layout .entry-header {
+    width: 100%;
+    padding: 12px 6vw;
+    background: var(--coffee);
+    color: white;
+    border: 0;
+  }
+  .entry-layout .language-switch,
+  .live-frame:has(.entry-auth, .entry-count, .entry-qr)
+    .live-header
+    :is(button, a) {
+    border: none;
+    color: white;
+    background: transparent;
+  }
+  .live-frame:has(.entry-auth, .entry-count, .entry-qr)
+    .live-header
+    .brand-mark {
+    width: 5.1rem;
+  }
+  .live-frame:has(.entry-auth, .entry-count, .entry-qr) .live-footer {
+    background: var(--sand);
+    padding: 12px 6vw;
+  }
+  .live-frame:has(.entry-auth, .entry-count, .entry-qr) .live-main {
+    width: min(88%, 1280px);
+    padding: clamp(25px, 5vh, 66px) 0;
+  }
+  .live-panel:has(.entry-auth, .entry-count, .entry-qr),
+  .entry-layout .entry-grid,
+  .entry-layout .demo-step-grid {
+    position: relative;
+    overflow: hidden;
+    background: #fffdf7;
+    border: 1px solid #e4dac7;
+    border-radius: 30px;
+    box-shadow: 0 16px 48px #67471310;
+  }
+  .live-panel:has(.entry-auth, .entry-count, .entry-qr) {
+    padding: clamp(36px, 4vw, 75px);
+    padding-inline-end: 52%;
+    min-height: clamp(530px, 70vh, 760px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .live-panel:has(.entry-auth, .entry-count, .entry-qr):after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 47%;
+    background: center/cover url("/images/coffee-cookies-1200.webp");
+  }
+  .live-frame[data-entry="/register"] .live-panel:has(.entry-auth):after,
+  .live-panel:has(.entry-count):after {
+    background-image: url("/images/cappuccino-pairing-960.webp");
+  }
+  .live-panel:has(.entry-qr):after {
+    background-image: url("/images/coffee-house/banner.webp");
+  }
+  .live-panel:has(.entry-auth, .entry-count, .entry-qr) h1,
+  .entry-layout .entry-copy h1,
+  .entry-layout .demo-step-copy h1 {
+    font-size: clamp(36px, 3.7vw, 62px);
+    line-height: 1.2;
+    color: var(--coffee);
+    margin: 0 0 14px;
+  }
+  .live-panel:has(.entry-auth, .entry-count, .entry-qr) h1:before,
+  .entry-layout .demo-step-copy:before {
+    content: "";
+    display: block;
+    height: 5px;
+    width: 54px;
+    background: #d49543;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  .live-panel .entry-hint,
+  .entry-qr p {
+    font-size: 18px;
+    color: #496461;
+    margin: 0 0 16px;
+  }
+  .entry-qr p:first-child {
+    font-size: 26px;
+    font-weight: bold;
+    color: #006569;
+  }
+  .entry-qr .live-actions {
+    margin: 32px 0;
+  }
+  .live-panel:has(.entry-auth, .entry-count) .live-form {
+    margin: 12px 0 22px;
+    gap: 16px;
+    max-width: none;
+  }
+  .live-panel:has(.entry-auth, .entry-count) .live-form label {
+    font-weight: 600;
+    gap: 8px;
+  }
+  .live-panel:has(.entry-auth, .entry-count)
+    .live-form
+    :is(input:not([type="checkbox"]), select),
+  .entry-layout .demo-input {
+    border: 1px solid #adc1b6;
+    padding: 12px 16px;
+    min-height: 49px;
+    border-radius: 13px;
+  }
+  .live-panel:has(.entry-auth, .entry-count) .live-form .entry-eye {
+    background: none;
+    border: 0;
+    color: var(--coffee);
+    min-height: 26px;
+    padding: 0;
+    font-size: 14px;
+    margin-top: -8px;
+  }
+  .live-panel:has(.entry-auth, .entry-count)
+    .live-form
+    button:not([type="button"]),
+  .live-frame .live-main .entry-qr .live-actions a:first-child,
+  .entry-layout .button--primary {
+    background: var(--gold);
+    color: #003536;
+    border: 0;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 40px;
+    padding: 13px 28px;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .live-panel .entry-auth button:not([type="button"]) {
+    width: 100%;
+  }
+  .live-panel:has(.entry-count) .live-actions button[type="button"],
+  .entry-layout .button--outline {
+    background: transparent;
+    color: var(--coffee);
+    border-radius: 40px;
+    padding-inline: 22px;
+  }
+  .live-panel:has(.entry-count) .live-toggle,
+  .entry-layout .preference-row {
+    padding: 14px 16px;
+    border: 1px solid #d2dfd3;
+    border-radius: 16px;
+  }
+  .live-panel:has(.entry-count) .live-toggle:has(:checked),
+  .entry-layout .preference-row:has(:checked) {
+    background: #ebf1e8;
+  }
+  .entry-meter {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .entry-meter i {
+    flex: 1;
+    height: 6px;
+    background: #e7e6d9;
+    border-radius: 8px;
+  }
+  .entry-meter i[data-done="true"] {
+    background: #007070;
+  }
+  .live-panel:has(.taste-cards) {
+    padding-inline-end: 42%;
+  }
+  .live-panel:has(.taste-cards):after {
+    width: 38%;
+  }
+  .live-panel:has(.taste-cards) h1 {
+    font-size: 36px;
+  }
+  .taste-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+  }
+  .taste-cards button,
+  .live-frame .taste-cards button,
+  .entry-layout .drink-choice {
+    padding: 0;
+    display: block;
+    overflow: hidden;
+    border-radius: 15px;
+    background: white;
+    border: 2px solid #e4dfd3;
+    color: #003f40;
+    font-weight: 600;
+  }
+  .taste-cards img,
+  .entry-layout .drink-choice img {
+    width: 100%;
+    height: clamp(78px, 12vh, 140px);
+    object-fit: cover;
+  }
+  .taste-cards button span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 7px;
+  }
+  .taste-cards button:is(:hover, [aria-pressed="true"]),
+  .entry-layout .drink-choice:has(:checked) {
+    border-color: #006569;
+    background: #e4f0e9;
+  }
+  .entry-layout .entry-grid {
+    width: min(88%, 1280px);
+    margin: 5vh auto;
+    padding: 0;
+    gap: 0;
+  }
+  .entry-layout .entry-copy {
+    padding: clamp(30px, 4vw, 72px);
+  }
+  .entry-layout .entry-copy .eyebrow {
+    margin-bottom: 18px;
+  }
+  .entry-layout .welcome-photo {
+    height: 100%;
+    border-radius: 0;
+  }
+  .entry-layout .welcome-photo img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+  .entry-layout .benefit-list {
+    align-self: stretch;
+    display: grid;
+    align-content: end;
+    background:
+      linear-gradient(transparent, #002829 86%),
+      url("/images/cappuccino-pairing-960.webp") center/cover;
+    color: white;
+    padding: 36px;
+    gap: 12px;
+  }
+  .entry-layout .benefit-list li {
+    padding: 0;
+    background: transparent;
+    color: white;
+    border: 0;
+    min-height: 0;
+    font-size: 17px;
+  }
+  .entry-layout .benefit-list .icon-tile {
+    width: 38px;
+    height: 38px;
+    color: var(--gold);
+    background: var(--coffee);
+  }
+  .entry-layout .demo-step-grid {
+    padding: clamp(30px, 3vw, 56px);
+  }
+  .entry-layout .demo-step-copy:after {
+    content: "";
+    display: block;
+    background: center/cover url("/images/coffee-cookies-1200.webp");
+    height: clamp(156px, 24vh, 280px);
+    border-radius: 22px;
+    margin-top: 28px;
+  }
+  .entry-layout .demo-step--cookies .demo-step-copy:after,
+  .entry-layout .demo-step--complete .demo-step-copy:after {
+    background-image: url("/images/cappuccino-pairing-960.webp");
+  }
+  .entry-layout .demo-progress {
+    margin-bottom: 28px;
+  }
+  .entry-layout .demo-progress ol {
+    max-width: none;
+  }
+  .entry-layout .demo-step-form {
+    animation: none;
+  }
+  .entry-layout .demo-step-form .preference-summary dt {
+    color: #304c49;
+  }
+}

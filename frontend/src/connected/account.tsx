@@ -1,3 +1,6 @@
+import { TasteCards } from "../features/entry/TasteCards";
+import { Eye, EyeOff } from "lucide-react";
+import { useLaptop } from "../features/landing/useLaptopHome";
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useSearchParams } from "react-router";
 import { useMutation } from "@tanstack/react-query";
@@ -22,6 +25,8 @@ export function AuthPage({ register = false }: { register?: boolean }) {
   const t = useText();
   const [url] = useSearchParams();
   const { user } = useSession();
+  const wide = useLaptop();
+  const [visible, setVisible] = useState(false);
   const submit = useMutation({
     mutationFn: (body: { email: string; password: string }) =>
       signIn(body, register),
@@ -54,7 +59,20 @@ export function AuthPage({ register = false }: { register?: boolean }) {
           : t("سجّل الدخول", "Sign in")
       }
     >
-      <form className="live-form" onSubmit={send}>
+      {wide && (
+        <p className="entry-hint">
+          {register
+            ? t(
+                "خطوتك الأولى لحفظ مشاويرك واكتشاف ذوقك.",
+                "Start saving your visits and discovering new favorites.",
+              )
+            : t(
+                "أهلاً برجعتك، كمّل مشوارك من وين وقفت.",
+                "Welcome back. Pick up where you left off.",
+              )}
+        </p>
+      )}
+      <form className="live-form entry-auth" onSubmit={send}>
         <label>
           {t("البريد الإلكتروني", "Email")}
           <input
@@ -70,7 +88,7 @@ export function AuthPage({ register = false }: { register?: boolean }) {
           {t("كلمة المرور", "Password")}
           <input
             dir="ltr"
-            type="password"
+            type={visible && wide ? "text" : "password"}
             name="password"
             minLength={12}
             maxLength={128}
@@ -78,6 +96,19 @@ export function AuthPage({ register = false }: { register?: boolean }) {
             required
           />
         </label>
+        {wide && (
+          <button
+            className="entry-eye"
+            type="button"
+            aria-pressed={visible}
+            onClick={() => setVisible(!visible)}
+          >
+            {visible ? <EyeOff size={17} /> : <Eye size={17} />}
+            {visible
+              ? t("إخفاء كلمة المرور", "Hide password")
+              : t("إظهار كلمة المرور", "Show password")}
+          </button>
+        )}
         {register && (
           <small>{t("١٢ حرفاً على الأقل.", "At least 12 characters.")}</small>
         )}
@@ -90,7 +121,12 @@ export function AuthPage({ register = false }: { register?: boolean }) {
         </button>
         <Failure error={submit.error} />
       </form>
-      <Link to={register ? "/login" : "/register"}>
+      <Link
+        to={
+          (register ? "/login" : "/register") +
+          (url.get("source") === "cup-qr" ? "?source=cup-qr" : "")
+        }
+      >
         {register
           ? t("عندي حساب", "I have an account")
           : t("أنشئ حساب عميل", "Create a customer account")}
@@ -147,9 +183,14 @@ export function Onboarding({ profile }: { profile: Profile }) {
   });
   return (
     <Panel title={t("عرّفنا على ذوقك", "Tell us what you like")}>
-      <p role="status">
+      <p role="status" className="entry-count">
         {t("خطوة", "Step")} {step + 1} / 5
       </p>
+      <div className="entry-meter" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <i key={i} data-done={i <= step} />
+        ))}
+      </div>
       <form
         className="live-form"
         onSubmit={(event) => {
@@ -169,24 +210,34 @@ export function Onboarding({ profile }: { profile: Profile }) {
           </label>
         )}
         {step === 1 && (
-          <label>
-            {t("مشروبك المفضّل", "Favorite drink")}
-            <select
-              value={drink}
-              onChange={(event) => setDrink(event.target.value)}
-            >
-              <option value="">{t("تخطّي", "Skip")}</option>
-              {catalog.data?.items
-                .filter((item) => item.category === "drink")
-                .map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.name[language]}
-                  </option>
-                ))}
-              <option value="other">{t("مشروب آخر", "Another drink")}</option>
-              <option value="unsure">{t("مش متأكد", "Unsure")}</option>
-            </select>
-          </label>
+          <>
+            {" "}
+            <label>
+              {t("مشروبك المفضّل", "Favorite drink")}
+              <select
+                value={drink}
+                onChange={(event) => setDrink(event.target.value)}
+              >
+                <option value="">{t("تخطّي", "Skip")}</option>
+                {catalog.data?.items
+                  .filter((item) => item.category === "drink")
+                  .map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name[language]}
+                    </option>
+                  ))}
+                <option value="other">{t("مشروب آخر", "Another drink")}</option>
+                <option value="unsure">{t("مش متأكد", "Unsure")}</option>
+              </select>
+            </label>
+            <TasteCards
+              rows={(catalog.data?.items ?? [])
+                .filter((row) => row.category === "drink")
+                .map((row) => ({ id: row.id, name: row.name[language] }))}
+              selected={drink}
+              onSelect={setDrink}
+            />
+          </>
         )}
         {step === 2 && (
           <label>
@@ -205,22 +256,32 @@ export function Onboarding({ profile }: { profile: Profile }) {
           </label>
         )}
         {step === 3 && (
-          <label>
-            {t("كوكي مفضّلة", "Favorite cookie")}
-            <select
-              value={cookie}
-              onChange={(event) => setCookie(event.target.value)}
-            >
-              <option value="">{t("تخطّي", "Skip")}</option>
-              {catalog.data?.items
-                .filter((item) => item.category === "cookie")
-                .map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {item.name[language]}
-                  </option>
-                ))}
-            </select>
-          </label>
+          <>
+            {" "}
+            <label>
+              {t("كوكي مفضّلة", "Favorite cookie")}
+              <select
+                value={cookie}
+                onChange={(event) => setCookie(event.target.value)}
+              >
+                <option value="">{t("تخطّي", "Skip")}</option>
+                {catalog.data?.items
+                  .filter((item) => item.category === "cookie")
+                  .map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name[language]}
+                    </option>
+                  ))}
+              </select>
+            </label>
+            <TasteCards
+              rows={(catalog.data?.items ?? [])
+                .filter((row) => row.category === "cookie")
+                .map((row) => ({ id: row.id, name: row.name[language] }))}
+              selected={cookie}
+              onSelect={setCookie}
+            />
+          </>
         )}
         {step === 4 && (
           <>

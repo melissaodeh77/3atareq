@@ -6,7 +6,10 @@ function subscribe(update: () => void) {
   laptop?.addEventListener("change", update);
   return () => laptop?.removeEventListener("change", update);
 }
+export function useLaptop() {
+  return useSyncExternalStore(subscribe, () => laptop?.matches ?? false);
+}
 export function useLaptopHome() {
-  const wide = useSyncExternalStore(subscribe, () => laptop?.matches ?? false);
+  const wide = useLaptop();
   return useLocation().pathname === "/" && wide;
 }

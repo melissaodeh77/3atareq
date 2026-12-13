@@ -47,6 +47,12 @@ export function createAppRoutes() {
       errorElement={<RoutingError />}
       hydrateFallbackElement={<LoadingIndicator />}
     >
+      <Route
+        path="menu/:id?"
+        lazy={async () => ({
+          Component: (await import("../features/landing/Menu")).Menu,
+        })}
+      />
       <Route element={<PublicLayout />}>
         <Route
           index

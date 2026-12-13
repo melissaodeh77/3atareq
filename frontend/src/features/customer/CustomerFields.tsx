@@ -1,3 +1,4 @@
+import { TasteCards } from "../entry/TasteCards";
 import { Check, Coffee, HelpCircle } from "lucide-react";
 import { useId } from "react";
 import { useLanguage } from "../../i18n/context";
@@ -219,35 +220,50 @@ export function CookieFields({
       </fieldset>
       {(declared.favoriteCookieSelection ||
         hasCookieExperience(declared.cookieExperience)) && (
-        <label className="demo-field">
-          {copy.cookie}
-          <select
-            className="demo-input"
-            value={declared.favoriteCookie ?? ""}
-            onChange={(event) => {
-              const favoriteCookie = event.currentTarget.value;
-              onChange({
-                ...declared,
-                favoriteCookieSelection: favoriteCookie
-                  ? declared.favoriteCookieSelection
-                  : undefined,
-                favoriteCookie: isChoice(availableCookies, favoriteCookie)
-                  ? favoriteCookie
-                  : null,
-              });
-            }}
-          >
-            <option value="">{copy.noChoice}</option>
-            {availableCookies.map((cookie) => (
-              <option key={cookie} value={cookie}>
-                {copy.cookies[cookie]}
-              </option>
-            ))}
-          </select>
-          <span className="demo-help">
-            {copy.optionalCookie} {copy.catalog}
-          </span>
-        </label>
+        <>
+          {" "}
+          <label className="demo-field">
+            {copy.cookie}
+            <select
+              className="demo-input"
+              value={declared.favoriteCookie ?? ""}
+              onChange={(event) => {
+                const favoriteCookie = event.currentTarget.value;
+                onChange({
+                  ...declared,
+                  favoriteCookieSelection: favoriteCookie
+                    ? declared.favoriteCookieSelection
+                    : undefined,
+                  favoriteCookie: isChoice(availableCookies, favoriteCookie)
+                    ? favoriteCookie
+                    : null,
+                });
+              }}
+            >
+              <option value="">{copy.noChoice}</option>
+              {availableCookies.map((cookie) => (
+                <option key={cookie} value={cookie}>
+                  {copy.cookies[cookie]}
+                </option>
+              ))}
+            </select>
+            <span className="demo-help">
+              {copy.optionalCookie} {copy.catalog}
+            </span>
+          </label>
+          {!clearable && (
+            <TasteCards
+              rows={availableCookies.map((id) => ({
+                id,
+                name: copy.cookies[id],
+              }))}
+              selected={declared.favoriteCookie}
+              onSelect={(favoriteCookie) =>
+                onChange({ ...declared, favoriteCookie })
+              }
+            />
+          )}
+        </>
       )}
     </div>
   );
