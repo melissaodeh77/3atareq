@@ -1,0 +1,43 @@
+ frontend/public/images/coffee-house/americano.webp | Bin [31m0[m -> [32m30048[m bytes
+ frontend/public/images/coffee-house/banner.webp    | Bin [31m0[m -> [32m28082[m bytes
+ .../public/images/coffee-house/cappuccino.webp     | Bin [31m0[m -> [32m33410[m bytes
+ .../images/coffee-house/chocolate-chunk.webp       | Bin [31m0[m -> [32m52420[m bytes
+ .../images/coffee-house/double-chocolate.webp      | Bin [31m0[m -> [32m47668[m bytes
+ frontend/public/images/coffee-house/espresso.webp  | Bin [31m0[m -> [32m29874[m bytes
+ .../public/images/coffee-house/iced-latte.webp     | Bin [31m0[m -> [32m30216[m bytes
+ frontend/public/images/coffee-house/latte.webp     | Bin [31m0[m -> [32m29842[m bytes
+ frontend/public/images/coffee-house/mocha.webp     | Bin [31m0[m -> [32m34796[m bytes
+ .../public/images/coffee-house/oat-cookie.webp     | Bin [31m0[m -> [32m44264[m bytes
+ frontend/src/app/RouteFocus.tsx                    |  15 [32m+[m
+ frontend/src/app/layouts.tsx                       |  73 [32m++[m[31m-[m
+ frontend/src/app/router.tsx                        |  11 [32m+[m[31m-[m
+ frontend/src/components/CafeNav.tsx                |  87 [32m++++[m
+ frontend/src/components/cafe-nav.css               |  99 [32m+++++[m
+ frontend/src/connected/account.tsx                 | 137 [32m++++[m[31m--[m
+ frontend/src/connected/feedback.tsx                |   3 [32m+[m
+ frontend/src/connected/location.tsx                |   6 [32m+[m[31m-[m
+ frontend/src/connected/purchases.tsx               |  15 [32m+[m
+ frontend/src/connected/recommendations.tsx         |   3 [32m+[m
+ frontend/src/connected/router.tsx                  | 249 [32m+++++++++[m[31m--[m
+ frontend/src/features/customer/CustomerFields.tsx  |  94 [32m++[m[31m--[m
+ frontend/src/features/customer/CustomerPages.tsx   |  72 [32m++[m[31m-[m
+ frontend/src/features/customer/Member.tsx          | 220 [32m+++++++++[m
+ frontend/src/features/customer/member.css          | 329 [32m++++++++++++++[m
+ frontend/src/features/entry/TasteCards.tsx         |  43 [32m++[m
+ frontend/src/features/entry/entry.css              | 301 [32m+++++++++++++[m
+ frontend/src/features/landing/CoffeeHouse.tsx      | 426 [32m++++++++++++++++++[m
+ frontend/src/features/landing/LandingPage.tsx      |  14 [32m+[m
+ frontend/src/features/landing/Menu.tsx             | 338 [32m++++++++++++++[m
+ frontend/src/features/landing/coffee-house.css     | 492 [32m+++++++++++++++++++++[m
+ frontend/src/features/landing/menu.css             | 203 [32m+++++++++[m
+ frontend/src/features/landing/menuCopy.ts          |  34 [32m++[m
+ frontend/src/features/landing/useLaptopHome.ts     |  15 [32m+[m
+ frontend/src/features/previews/CustomerPreview.tsx |  61 [32m++[m[31m-[m
+ frontend/src/features/purchases/PurchasePages.tsx  |   3 [32m+[m
+ frontend/src/main.tsx                              |   1 [32m+[m
+ frontend/tests/connected/entry.spec.ts             |  53 [32m+++[m
+ frontend/tests/e2e/application.spec.ts             |   2 [32m+[m[31m-[m
+ frontend/tests/e2e/menu.spec.ts                    |  30 [32m++[m
+ frontend/tests/e2e/navbar.spec.ts                  |  22 [32m+[m
+ frontend/tests/e2e/purchases.spec.ts               |  36 [32m++[m
+ 42 files changed, 3309 insertions(+), 178 deletions(-)
