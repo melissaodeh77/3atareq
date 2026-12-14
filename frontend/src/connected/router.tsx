@@ -1,3 +1,10 @@
+import { MemberDesk, MemberHero } from "../features/customer/Member";
+import { useLanguage } from "../i18n/context";
+import type { Receipt } from "./purchases";
+import type { ApiPage } from "../services/backendApi";
+import { CafeNav } from "../components/CafeNav";
+import { CoffeeHouse } from "../features/landing/CoffeeHouse";
+import { useLaptopHome, useLaptop } from "../features/landing/useLaptopHome";
 import { useEffect } from "react";
 import { QueryClientProvider, useMutation } from "@tanstack/react-query";
 import {
@@ -41,43 +48,108 @@ function Frame() {
   useEffect(() => {
     void restoreSession().catch(() => {});
   }, []);
+  const notice = (
+    <>
+      <Failure error={logout.error ?? recovery.error} />
+      {state === "unavailable" && (
+        <div className="live-banner" role="alert">
+          <p>
+            {t(
+              "الاتصال بالخادم غير متاح حالياً.",
+              "A connection to the server is unavailable.",
+            )}
+          </p>
+          <button
+            disabled={recovery.isPending}
+            onClick={() => recovery.mutate()}
+          >
+            {t("حاول مرة ثانية", "Retry")}
+          </button>
+        </div>
+      )}
+    </>
+  );
+  const { pathname: path, search } = useLocation();
+  const laptop = useLaptopHome();
+  const wide = useLaptop();
+  const exitButton = user ? (
+    <button disabled={logout.isPending} onClick={() => logout.mutate()}>
+      {t("خروج", "Sign out")}
+    </button>
+  ) : null;
+  const navbar = (
+    <CafeNav
+      account={user ? destinations[user.role] : undefined}
+      logout={exitButton}
+    />
+  );
+  const suggestions = useRemote<{
+    active: { drink: string | null; cookie: string } | null;
+  }>("/customers/me/recommendations", laptop && user?.role === "customer");
+  const progress = useRemote<{ value: number; target: number }>(
+    "/customers/me/certificate-progress",
+    laptop && user?.role === "customer",
+  );
+  if (/^\/menu(?:\/|$)/.test(path))
+    return (
+      <>
+        <RouteFocus />
+        {wide && navbar}
+        <Outlet />
+      </>
+    );
+  if (laptop)
+    return (
+      <>
+        <RouteFocus />
+        <CoffeeHouse
+          connected
+          account={user ? destinations[user.role] : undefined}
+          customer={user?.role === "customer"}
+          suggestion={suggestions.data?.active}
+          notice={notice}
+          progress={progress.data}
+          logout={exitButton}
+        />
+      </>
+    );
   return (
-    <div className="live-frame">
+    <div className="live-frame" data-entry={path}>
       <a className="live-skip" href="#main-content">
         {t("انتقل إلى المحتوى", "Skip to content")}
       </a>
-      <header className="live-header">
-        <BrandLink />
-        <div className="live-actions">
-          <LanguageSwitch />
-          {user ? (
-            <button disabled={logout.isPending} onClick={() => logout.mutate()}>
-              {t("خروج", "Sign out")}
-            </button>
-          ) : (
-            <Link to="/login">{t("دخول", "Sign in")}</Link>
-          )}
-        </div>
-      </header>
+      {wide && !/^\/(staff|admin)(\/|$)/.test(path) ? (
+        navbar
+      ) : (
+        <header className="live-header">
+          <BrandLink />
+          <div className="live-actions">
+            <LanguageSwitch />
+            {user ? (
+              <button
+                disabled={logout.isPending}
+                onClick={() => logout.mutate()}
+              >
+                {t("خروج", "Sign out")}
+              </button>
+            ) : (
+              <Link
+                to={
+                  path === "/welcome" ||
+                  new URLSearchParams(search).get("source") === "cup-qr"
+                    ? "/login?source=cup-qr"
+                    : "/login"
+                }
+              >
+                {t("دخول", "Sign in")}
+              </Link>
+            )}
+          </div>
+        </header>
+      )}
       <main id="main-content" className="live-main" tabIndex={-1}>
         <RouteFocus />
-        <Failure error={logout.error ?? recovery.error} />
-        {state === "unavailable" && (
-          <div className="live-banner" role="alert">
-            <p>
-              {t(
-                "الاتصال بالخادم غير متاح حالياً.",
-                "A connection to the server is unavailable.",
-              )}
-            </p>
-            <button
-              disabled={recovery.isPending}
-              onClick={() => recovery.mutate()}
-            >
-              {t("حاول مرة ثانية", "Retry")}
-            </button>
-          </div>
-        )}
+        {notice}
         <Outlet />
       </main>
       <footer className="live-footer">
@@ -130,24 +202,35 @@ function Customer() {
   if (!profile.data.completedAt) return <Onboarding profile={profile.data} />;
   return (
     <LocationProvider>
-      <nav
-        className="live-nav"
-        aria-label={t("حساب العميل", "Customer account")}
+      <MemberDesk
+        nickname={profile.data.nickname}
+        bell={<NotificationBell />}
+        compactNav={
+          <nav
+            className="live-nav"
+            aria-label={t("حساب العميل", "Customer account")}
+          >
+            <Link to="/app">{t("الرئيسية", "Home")}</Link>
+            <Link to="/app/purchase-qr">
+              {t("رمز الشراء", "Purchase code")}
+            </Link>
+            <Link to="/app/purchases">{t("المشتريات", "Purchases")}</Link>
+            <Link to="/app/journey">{t("رحلتي", "Journey")}</Link>
+            <Link to="/app/recommendations">
+              {t("الاقتراحات", "Suggestions")}
+            </Link>
+            <Link to="/app/cookie-experience">
+              {t("تجربة الكوكي", "Cookie experience")}
+            </Link>
+            <Link to="/app/certificates">{t("الشهادة", "Certificate")}</Link>
+            <Link to="/app/branches">{t("الفروع", "Branches")}</Link>
+            <NotificationBell />
+            <Link to="/app/profile">{t("ملفي", "Profile")}</Link>
+          </nav>
+        }
       >
-        <Link to="/app">{t("الرئيسية", "Home")}</Link>
-        <Link to="/app/purchase-qr">{t("رمز الشراء", "Purchase code")}</Link>
-        <Link to="/app/purchases">{t("المشتريات", "Purchases")}</Link>
-        <Link to="/app/journey">{t("رحلتي", "Journey")}</Link>
-        <Link to="/app/recommendations">{t("الاقتراحات", "Suggestions")}</Link>
-        <Link to="/app/cookie-experience">
-          {t("تجربة الكوكي", "Cookie experience")}
-        </Link>
-        <Link to="/app/certificates">{t("الشهادة", "Certificate")}</Link>
-        <Link to="/app/branches">{t("الفروع", "Branches")}</Link>
-        <NotificationBell />
-        <Link to="/app/profile">{t("ملفي", "Profile")}</Link>
-      </nav>
-      <Outlet />
+        <Outlet />
+      </MemberDesk>
     </LocationProvider>
   );
 }
@@ -155,6 +238,38 @@ function Customer() {
 function Home() {
   const t = useText();
   const profile = useRemote<Profile>("/customers/me");
+  const wide = useLaptop();
+  const { language } = useLanguage();
+  const progress = useRemote<{ count: number; target: number; value: number }>(
+    "/customers/me/certificate-progress",
+    wide,
+  );
+  const recent = useRemote<ApiPage<Receipt>>(
+    "/customers/me/purchases?page=1&limit=15",
+    wide,
+    15000,
+  );
+  const item = recent.data?.items.find((row) => row.status === "completed")
+    ?.items[0];
+  if (wide)
+    return (
+      <>
+        <MemberHero
+          title={
+            profile.data?.nickname
+              ? t("أهلاً، ", "Welcome, ") + profile.data.nickname
+              : t("أهلاً في عَ الطريق معك", "Welcome to Atareeq")
+          }
+          favorite={profile.data?.declared.favoriteDrink}
+          count={progress.data?.count}
+          target={progress.data?.target}
+          value={progress.data?.value}
+          latest={item && { id: item.productId, name: item.name[language] }}
+        />
+        <Failure error={progress.error ?? recent.error} />
+        <Recommendations home />
+      </>
+    );
   return (
     <>
       <Panel
@@ -207,6 +322,38 @@ function Landing() {
   const t = useText();
   const { user } = useSession();
   const { pathname } = useLocation();
+  const wide = useLaptop();
+  if (wide && pathname === "/welcome")
+    return (
+      <Panel title={t("عَ الطريق معك", "Atareeq with you")}>
+        <div className="entry-qr">
+          <p>{t("أول رشفة، وأول خطوة.", "First sip, first step.")}</p>
+          <p>
+            {t(
+              "اختار قهوتك المفضّلة، وورجي الموظف رمز الشراء من حسابك عشان تنحسب زيارتك.",
+              "Choose your favorite drink and show your purchase code to the team to record your visit.",
+            )}
+          </p>
+          <div className="live-actions">
+            {user ? (
+              <Link to={destinations[user.role]}>
+                {t("اذهب إلى حسابي", "Go to my account")}
+              </Link>
+            ) : (
+              <>
+                <Link to="/register?source=cup-qr">
+                  {t("ابدأ رحلتك", "Start your journey")}
+                </Link>
+                <Link to="/login?source=cup-qr">
+                  {t("عندي حساب", "Sign in")}
+                </Link>
+              </>
+            )}
+          </div>
+          <Link to="/menu">{t("استكشف المنيو", "Explore menu")}</Link>
+        </div>
+      </Panel>
+    );
   return (
     <Panel title={t("عَ الطريق معك", "Atareeq with you")}>
       <p>
@@ -275,6 +422,12 @@ const router = createBrowserRouter([
     element: <Frame />,
     children: [
       { index: true, element: <Landing /> },
+      {
+        path: "menu/:id?",
+        lazy: async () => ({
+          Component: (await import("../features/landing/Menu")).Menu,
+        }),
+      },
       { path: "welcome", element: <Landing /> },
       { path: "privacy", element: <Privacy /> },
       { path: "login", element: <AuthPage /> },

@@ -1,3 +1,5 @@
+import { MemberHero } from "./Member";
+import { useLaptop } from "../landing/useLaptopHome";
 import { Coffee, Route } from "lucide-react";
 import { useState } from "react";
 import type { FormEvent } from "react";
@@ -57,6 +59,8 @@ export function CustomerHome() {
   const { copy } = useCustomer();
   const { profile, behavior } = usePurchases();
   const { copy: purchaseCopy } = usePurchaseCopy();
+  const wide = useLaptop();
+  const item = behavior.latestPurchase?.items[0];
   if (!profile) return <EmptyCustomerPage />;
   return (
     <section className="customer-demo-page">
@@ -65,27 +69,53 @@ export function CustomerHome() {
         description={copy.homeLead}
         index={false}
       />
-      <div className="customer-home-hero">
-        <div>
-          <p className="eyebrow">{copy.demo}</p>
-          <h1>
-            {copy.hello}
-            {profile.nickname && (
-              <>
-                {language === "ar" ? "، " : ", "}
-                <bdi>{profile.nickname}</bdi>
-              </>
-            )}
-          </h1>
-          <p>{copy.homeLead}</p>
-        </div>
-        <img
-          src="/images/coffee-cookies-640.webp"
-          width="640"
-          height="427"
-          alt=""
+      {wide ? (
+        <MemberHero
+          title={
+            <>
+              {copy.hello}
+              {profile.nickname && (
+                <>
+                  {language === "ar" ? "، " : ", "}
+                  <bdi>{profile.nickname}</bdi>
+                </>
+              )}
+            </>
+          }
+          favorite={profile.declared.favoriteDrink}
+          count={behavior.count}
+          target={behavior.certificate.target}
+          value={behavior.certificate.value}
+          latest={
+            item && {
+              id: item.productId,
+              name: item.productNameSnapshot[language],
+            }
+          }
         />
-      </div>
+      ) : (
+        <div className="customer-home-hero">
+          <div>
+            <p className="eyebrow">{copy.demo}</p>
+            <h1>
+              {copy.hello}
+              {profile.nickname && (
+                <>
+                  {language === "ar" ? "، " : ", "}
+                  <bdi>{profile.nickname}</bdi>
+                </>
+              )}
+            </h1>
+            <p>{copy.homeLead}</p>
+          </div>
+          <img
+            src="/images/coffee-cookies-640.webp"
+            width="640"
+            height="427"
+            alt=""
+          />
+        </div>
+      )}
       <CustomerNotice />
       <PurchaseNotice />
       <HomeRecommendation />
@@ -94,7 +124,7 @@ export function CustomerHome() {
         <section className="demo-surface">
           <IconTile icon={Coffee} />
           <h2>{copy.preferences}</h2>
-          <PreferenceSummary declared={profile.declared} />
+          <PreferenceSummary hideDrink={wide} declared={profile.declared} />
           <ActionLink to="/app/account" variant="outline">
             {copy.account}
           </ActionLink>

@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Link } from "react-router";
+import { Link, NavLink } from "react-router";
 import type { ApiPage } from "../services/backendApi";
 import {
   useForegroundLocation,
@@ -397,10 +397,10 @@ export function NotificationBell() {
   const t = useText();
   const count = useRemote<{ count: number }>(`${root}/unread`, true, 25_000);
   return (
-    <Link to="/app/notifications">
+    <NavLink to="/app/notifications">
       {t("الإشعارات", "Notifications")}
       {count.data?.count ? ` (${count.data.count})` : ""}
-    </Link>
+    </NavLink>
   );
 }
 

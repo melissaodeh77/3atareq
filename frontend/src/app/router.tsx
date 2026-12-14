@@ -14,7 +14,7 @@ import { PurchaseProvider } from "../features/purchases/PurchaseProvider";
 import { RecommendationProvider } from "../features/recommendations/RecommendationProvider";
 import { StaffProvider } from "../features/staff/StaffProvider";
 import { customerSections } from "../features/previews/customerSections";
-import { EntryLayout, PublicLayout } from "./layouts";
+import { EntryLayout, PublicLayout, MenuLayout, DemoLogin } from "./layouts";
 import { MissingPage, PrivacyPage, RoutingError } from "./status";
 import { RouteFocus } from "./RouteFocus";
 
@@ -47,6 +47,14 @@ export function createAppRoutes() {
       errorElement={<RoutingError />}
       hydrateFallbackElement={<LoadingIndicator />}
     >
+      <Route element={<MenuLayout />}>
+        <Route
+          path="menu/:id?"
+          lazy={async () => ({
+            Component: (await import("../features/landing/Menu")).Menu,
+          })}
+        />
+      </Route>
       <Route element={<PublicLayout />}>
         <Route
           index
@@ -59,6 +67,7 @@ export function createAppRoutes() {
         <Route path="*" element={<MissingPage />} />
       </Route>
       <Route element={<EntryLayout />}>
+        <Route path="login" element={<DemoLogin />} />
         <Route
           path="welcome"
           lazy={async () => ({

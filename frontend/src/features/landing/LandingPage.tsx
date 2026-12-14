@@ -1,3 +1,6 @@
+import { useRecommendations } from "../recommendations/context";
+import { CoffeeHouse } from "./CoffeeHouse";
+import { useLaptopHome } from "./useLaptopHome";
 import {
   Award,
   Coffee,
@@ -216,9 +219,20 @@ function Certificate() {
   );
 }
 
+function DemoHome() {
+  const { profile, active, behavior } = useRecommendations();
+  return (
+    <CoffeeHouse
+      account={profile ? "/app" : undefined}
+      suggestion={active}
+      progress={profile ? behavior.certificate : undefined}
+    />
+  );
+}
 export function LandingPage() {
   const { t } = useLanguage();
 
+  if (useLaptopHome()) return <DemoHome />;
   return (
     <>
       <PageMetadata />

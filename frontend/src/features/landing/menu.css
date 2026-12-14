@@ -1,0 +1,203 @@
+.roast {
+  min-height: 100vh;
+  background: #fbf6eb;
+  color: #003f40;
+  --gutter: 6vw;
+}
+.roast-intro {
+  background: #003f40;
+  color: #fffaf1;
+}
+.roast-tools,
+.roast-tools div,
+.roast-detail fieldset div,
+.roast-match {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.roast-intro p {
+  color: #ffbf6b;
+}
+.roast-intro {
+  padding-block: 45px;
+  background-image:
+    linear-gradient(90deg, transparent 10%, #003f40 58%),
+    url("/images/cappuccino-pairing-960.webp");
+  background-size:
+    cover,
+    57% auto;
+  background-position: left 44%;
+  background-repeat: no-repeat;
+}
+[dir="ltr"] .roast-intro {
+  background-position: right 44%;
+  background-image:
+    linear-gradient(270deg, transparent 10%, #003f40 58%),
+    url("/images/cappuccino-pairing-960.webp");
+}
+.roast h1 {
+  font-size: clamp(48px, 5vw, 80px);
+  margin-block: 6px;
+}
+.roast-tools {
+  margin: 32px 0 12px;
+  gap: 8px;
+}
+.roast button {
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+}
+.roast button:hover {
+  background: #eee3ce;
+}
+.roast button[aria-pressed="true"],
+.roast-empty button {
+  background: #006569;
+  color: white;
+}
+.roast-tools div {
+  margin-inline-start: auto;
+  background: white;
+  border: 1px solid #adc2ba;
+  border-radius: 36px;
+  padding: 0 18px;
+  gap: 10px;
+}
+.roast-tools input {
+  min-height: 48px;
+  width: 240px;
+}
+.roast-tools div button {
+  padding: 5px;
+}
+.roast-count,
+.roast-source {
+  font-size: 15px;
+  color: #496461;
+}
+.roast-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px 22px;
+  margin-block: 22px;
+}
+.roast-grid a > div {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ece0ca;
+}
+.roast-grid img {
+  width: 100%;
+  aspect-ratio: 1.17;
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+.roast-grid a:hover img {
+  transform: scale(1.06);
+}
+.roast-grid svg {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-end: 14px;
+  background: #fffbf3;
+  border-radius: 50%;
+  padding: 9px;
+  width: 40px;
+  height: 40px;
+}
+.roast-grid a:hover svg {
+  background: #ffbf6b;
+}
+.roast-grid h2 {
+  font-size: 23px;
+  margin: 14px 0 6px;
+}
+.roast-grid span {
+  color: #70512e;
+  font-weight: 600;
+}
+.roast-source {
+  padding-block: 28px;
+  border-top: 1px solid #c7cfc3;
+  margin-top: 52px;
+}
+.roast-source a,
+.roast-detail div > a:first-child,
+.roast-empty a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.roast-detail {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 7%;
+  padding-top: 48px;
+}
+.roast-detail > img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 40% 40% 20px 20px;
+}
+.roast-detail p {
+  font-size: 19px;
+}
+.roast-kicker {
+  margin-top: 24px;
+  color: #80501e;
+  font-weight: 600;
+}
+.roast-detail h1 {
+  font-size: clamp(40px, 4vw, 64px);
+}
+.roast-detail fieldset {
+  margin: 26px 0;
+}
+.roast-detail fieldset div {
+  gap: 8px;
+  margin-block: 12px;
+}
+.roast-detail fieldset button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #739c92;
+}
+.roast-detail strong {
+  display: inline-block;
+  font-size: 32px;
+}
+.roast-match {
+  background: #efe5cf;
+  padding: 12px;
+  border-radius: 16px;
+  max-width: 420px;
+  margin-top: 26px;
+}
+.roast-match img {
+  width: 76px;
+  border-radius: 12px;
+}
+.roast-match b {
+  display: block;
+  font-size: 21px;
+}
+.roast-match svg {
+  margin-inline-start: auto;
+}
+.roast-empty {
+  text-align: center;
+  padding-block: 60px;
+}
+.roast-empty button {
+  margin-top: 18px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .roast-grid img {
+    transition: none;
+  }
+}

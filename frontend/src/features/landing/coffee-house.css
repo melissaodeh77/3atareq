@@ -1,0 +1,492 @@
+.house {
+  --sea: #003f40;
+  --cream: #fbf6eb;
+  --honey: #ffbf6b;
+  --bay: #006569;
+  background: var(--cream);
+  color: var(--sea);
+  --frame: 84rem;
+  --gutter: 6vw;
+}
+.house :focus-visible {
+  outline: 3px solid #b96023;
+  outline-offset: 5px;
+}
+.house section[id] {
+  scroll-margin-top: 85px;
+}
+.house-line,
+.house-actions,
+.house-actions a,
+.house-origin,
+.house-cta,
+.house-slides,
+.house-filters,
+.house-branches a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.house-line {
+  justify-content: space-between;
+}
+.house footer a:hover,
+.house-actions a:not(.house-cta):hover {
+  color: var(--honey);
+}
+.house .brand-mark {
+  width: 80px;
+}
+.house .brand-link {
+  background: #006569;
+  padding: 7px 10px;
+  border-radius: 12px;
+}
+.house-progress {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.house-progress progress {
+  accent-color: var(--honey);
+  width: 80%;
+}
+.house-alert:has(> *) {
+  padding: 100px 6vw 12px;
+  background: var(--sea);
+  color: white;
+}
+.house-alert button {
+  text-decoration: underline;
+}
+.house-hero {
+  position: relative;
+  background: var(--sea);
+  color: var(--cream);
+  isolation: isolate;
+  overflow: hidden;
+}
+.house-scene {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 62%;
+  z-index: -1;
+}
+.house-scene img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% center;
+  animation: house-photo 0.55s ease-out;
+}
+.house-scene:after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background:
+    linear-gradient(90deg, transparent 41%, #003f4040 60%, var(--sea) 98%),
+    linear-gradient(0deg, #001817a8, transparent 27%);
+}
+[dir="ltr"] .house-scene:after {
+  transform: scaleX(-1);
+}
+.house-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(620px, 83vh, 840px);
+  padding-block: 124px 66px;
+}
+.house .hero-copy {
+  width: 49%;
+  animation: house-rise 0.55s ease-out;
+}
+.house-origin {
+  color: var(--honey);
+  font-weight: 600;
+  gap: 8px;
+  font-size: 17px;
+}
+.house .hero-copy h1 {
+  font-size: clamp(72px, 7.2vw, 116px);
+  margin: 12px 0 32px;
+  line-height: 1.15;
+}
+.house h1 span {
+  color: var(--honey);
+  position: relative;
+  display: inline-block;
+}
+.house h1 svg {
+  position: absolute;
+  bottom: -12%;
+  width: 86%;
+  inset-inline-start: 4%;
+  height: 23%;
+}
+[dir="ltr"] .house .hero-copy h1 {
+  font-size: clamp(60px, 6.3vw, 100px);
+}
+.house .hero-copy p {
+  max-width: 24em;
+  font-size: clamp(18px, 1.45vw, 23px);
+  color: #f9f4e8;
+}
+.house-actions {
+  margin-top: 30px;
+  gap: 30px;
+  font-weight: 600;
+  font-size: 18px;
+}
+.house-cta {
+  display: inline-flex;
+  border-radius: 40px;
+  background: var(--honey);
+  color: #003536;
+  padding: 15px 29px;
+  font-weight: 700;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.house-cta:hover {
+  transform: translateY(-3px);
+  background: #ffcf8c;
+}
+.house-slides {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  color: white;
+  font: 600 14px var(--font-sans);
+}
+[dir="ltr"] .house-slides {
+  right: 0;
+  left: auto;
+}
+.house-slides button,
+.house dialog button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+  border: 1px solid #ffffffa1;
+  border-radius: 50%;
+  background: #00252373;
+}
+.house-slides button:hover {
+  background: var(--sea);
+}
+.house-slides div {
+  width: 96px;
+  background: #ffffff61;
+  height: 2px;
+}
+.house-slides i {
+  display: block;
+  height: 100%;
+  background: var(--honey);
+  transition: width 0.3s;
+}
+.house-steam {
+  position: absolute;
+  top: 11%;
+  left: 32%;
+  display: flex;
+  gap: 26px;
+}
+.house-steam i {
+  width: 15px;
+  height: 100px;
+  border-radius: 50%;
+  filter: blur(10px);
+  background: #fff;
+  opacity: 0;
+  animation: steam 4s ease-in-out infinite;
+}
+.house-steam i:nth-child(2) {
+  animation-delay: -1.5s;
+}
+.house-steam i:last-child {
+  animation-delay: -3s;
+}
+@keyframes steam {
+  0% {
+    transform: translateY(35px);
+  }
+  45% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(24px, -75px) scale(2);
+    opacity: 0;
+  }
+}
+@keyframes house-photo {
+  from {
+    opacity: 0.5;
+    transform: scale(1.035);
+  }
+}
+@keyframes house-rise {
+  from {
+    opacity: 0.5;
+    transform: translateY(12px);
+  }
+}
+.house-block {
+  padding-block: clamp(60px, 6vw, 100px);
+}
+.house #experience {
+  padding-top: 50px;
+}
+.house h2 {
+  font-size: clamp(36px, 3.5vw, 60px);
+  letter-spacing: -0.035em;
+}
+[lang="ar"] .house h2 {
+  letter-spacing: 0;
+}
+.house-filters {
+  gap: 6px;
+}
+.house-filters button {
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 40px;
+}
+.house-filters button:hover {
+  background: #e5e6d8;
+}
+.house-filters button[aria-pressed="true"] {
+  background: var(--bay);
+  color: white;
+}
+.house-products {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 34px auto 14px;
+  animation: house-rise 0.35s ease-out;
+}
+.house-products button {
+  text-align: start;
+  font-size: 20px;
+  font-weight: 700;
+}
+.house-products img {
+  border-radius: 24px;
+  width: 100%;
+  transition: transform 0.3s;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.house-products button:hover img {
+  transform: translateY(-6px);
+}
+.house-products button > span {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 4px;
+}
+.house-products button span span {
+  color: var(--bay);
+}
+.house dialog {
+  margin: auto;
+  color: inherit;
+  background: var(--cream);
+  border-radius: 24px;
+}
+.house dialog::backdrop {
+  background: #001f20b8;
+}
+.house dialog article {
+  display: flex;
+  align-items: center;
+  max-width: 720px;
+}
+.house dialog article div {
+  padding: 30px;
+}
+.house dialog button {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  background: var(--sea);
+  color: white;
+}
+.house dialog a {
+  font-weight: 700;
+  text-decoration: underline;
+}
+.house h3 {
+  font-size: 32px;
+}
+.house-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 7%;
+}
+.house-split p,
+.house dialog p,
+.house-pair label {
+  font-size: 20px;
+  display: block;
+  margin: 20px 0 26px;
+}
+.house-pair {
+  background: #f2e5ce;
+}
+.house-pair select {
+  display: block;
+  margin-top: 16px;
+  border: 1px solid var(--bay);
+  border-radius: 12px;
+  width: 80%;
+  padding: 12px;
+  background: var(--cream);
+  cursor: pointer;
+}
+.house-duo {
+  display: flex;
+  align-items: center;
+  position: relative;
+  animation: house-rise 0.4s;
+}
+.house-duo img {
+  width: 50%;
+  border-radius: 50%;
+  border: 6px solid var(--cream);
+  box-shadow: 0 16px 38px #63381022;
+}
+.house-duo span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--sea);
+  color: white;
+  width: 52px;
+  line-height: 52px;
+  text-align: center;
+  font-size: 32px;
+  z-index: 1;
+}
+.house-road {
+  text-align: center;
+}
+.house-road ol {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: 52px;
+  position: relative;
+  isolation: isolate;
+}
+.house-road ol:before {
+  content: "";
+  position: absolute;
+  inset: 0 8%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 130' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C100 40 100 90 200 90 S300 40 400 40 S500 90 600 90 S700 40 800 40 S900 90 1000 90' stroke='%23b57939' stroke-width='2' stroke-dasharray='7 7' fill='none'/%3E%3C/svg%3E")
+    center top / 100% 130px no-repeat;
+  z-index: -1;
+}
+[dir="rtl"] .house-road ol:before {
+  transform: scaleX(-1);
+}
+.house-road li {
+  font-size: 18px;
+  font-weight: 600;
+}
+.house-road li:nth-child(even) {
+  padding-top: 50px;
+}
+.house-road li span {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 16px;
+  background: var(--sea);
+  color: var(--honey);
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+.house-road li:hover span {
+  transform: rotate(-10deg) scale(1.1);
+}
+.house-award,
+.house footer {
+  background: var(--sea);
+  color: var(--cream);
+}
+.house-award svg {
+  color: var(--honey);
+  margin-bottom: 12px;
+}
+.house-award figure {
+  text-align: center;
+  perspective: 900px;
+}
+.house-award figure div {
+  background: var(--cream);
+  color: var(--sea);
+  border: 5px double #bd9358;
+  outline: 1px solid #bd9358;
+  outline-offset: -16px;
+  padding: 32px;
+  transform: rotate(-3deg);
+  transition: transform 0.4s;
+  box-shadow: 0 24px 44px #00161655;
+}
+.house-award figure:hover div {
+  transform: rotateY(8deg) rotateX(5deg);
+}
+.house-award figure img,
+.house-award figure svg {
+  margin: 0 auto 14px;
+}
+.house-award figure svg {
+  color: #90612a;
+  margin: 12px auto 0;
+}
+.house-award figcaption {
+  margin-top: 32px;
+}
+.house-branches > img {
+  width: 100%;
+  height: 385px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+.house-branches h2 {
+  margin-bottom: 26px;
+}
+.house-branches a:not(.house-cta) {
+  font-size: 24px;
+  font-weight: 600;
+  padding-block: 22px;
+  border-bottom: 1px solid #c6cbba;
+}
+.house-branches small {
+  margin-inline-start: auto;
+  font-size: 16px;
+}
+.house-branches .house-cta {
+  margin-top: 24px;
+}
+.house footer .house-line {
+  padding-block: 40px;
+}
+.house footer p {
+  margin-inline-end: auto;
+  color: var(--honey);
+}
+@media (prefers-reduced-motion: reduce) {
+  .house * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
